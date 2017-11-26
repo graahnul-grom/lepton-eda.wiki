@@ -34,7 +34,7 @@
 1    | **gschem-version**                           | -
 2    | **display-color-map**                        | -
 3    | **display-outline-color-map**                | -
-[4](#d4) | **net-direction-mode**                   | ( net-direction-mode "enabled" )
+4    | **net-direction-mode**                       | ( net-direction-mode "enabled" )
 |    | *ivar*: default_net_direction_mode
 |    | *topl*: net_direction_mode
 |    | *val*:  TRUE  - "enabled"
