@@ -1,22 +1,23 @@
 # Old-style configuration settings
 
-## 1: lepton-schematic
+## 1: lepton-schematic - [`system-gschemrc`](https://github.com/lepton-eda/lepton-eda/blob/master/schematic/lib/system-gschemrc.scm)
 
 #### TODO:
+- _GschemOptions::snap_mode (SNAP_STATE enum) - missed?
 <!-- - 11: text-size-->
 
 #### Tags:
-- *`ivar`*: global variable name in `schematic/src/i_vars.c`
-- *`topl`*: member of `struct st_gschem_toplevel` (`schematic/include/gschem_defines.h`)
-- *`opt`*:  member of `struct _GschemOptions` (`schematic/include/gschem_options.h`)
-- *`glob`*: global variable defined in `schematic/src/globals.c`
+- *`ivar`*: global variable name in [schematic/src/i_vars.c](https://github.com/lepton-eda/lepton-eda/blob/master/schematic/src/i_vars.c)
+- *`topl`*: member of `struct st_gschem_toplevel` - [schematic/include/gschem_toplevel.h](https://github.com/lepton-eda/lepton-eda/blob/master/schematic/include/gschem_toplevel.h)
+- *`opt`*:  member of `struct _GschemOptions` - [schematic/include/gschem_options.h](https://github.com/lepton-eda/lepton-eda/blob/master/schematic/include/gschem_options.h)
+- *`glob`*: global variable defined in [schematic/src/globals.c](https://github.com/lepton-eda/lepton-eda/blob/master/schematic/src/globals.c)
 - *`val`*:  possible values: [C value] - [Guile value] or [type]
-- *`dflt`*: default value assigned in `schematic/src/i_vars.c`
+- *`dflt`*: default value assigned in [schematic/src/i_vars.c](https://github.com/lepton-eda/lepton-eda/blob/master/schematic/src/i_vars.c)
 - *`fbck`*: fallback value
-- *`[gschem_defines]`*:   values are defined in `schematic/include/gschem_defines.h`
-- *`[defines]`*:          values are defined in `liblepton/include/liblepton/defines.h`
-- *`[geda_text_object]`*: values are defined in `liblepton/include/liblepton/geda_text_object.h`
-- *`[gschem_options]`*:   values are defined in `schematic/include/gschem_options.h`
+- *`[gschem_defines]`*:   values are defined in [schematic/include/gschem_defines.h](https://github.com/lepton-eda/lepton-eda/blob/master/schematic/include/gschem_defines.h)
+- *`[defines]`*:          values are defined in [liblepton/include/liblepton/defines.h](https://github.com/lepton-eda/lepton-eda/blob/master/liblepton/include/liblepton/defines.h)
+- *`[geda_text_object]`*: values are defined in [liblepton/include/liblepton/geda_text_object.h](https://github.com/lepton-eda/lepton-eda/blob/master/liblepton/include/liblepton/geda_text_object.h)
+- *`[gschem_options]`*:   values are defined in [schematic/include/gschem_options.h](https://github.com/lepton-eda/lepton-eda/blob/master/schematic/include/gschem_options.h)
 - <u>underlined</u>:      default values set in `i_vars.c` and `system-gschemrc` are different
 - *`[hcod]`*:             default and/or fallback values are hardcoded
 
@@ -377,10 +378,4 @@
 `#`  | liblepton/src/{g_register,g_rc}.c         | system-gschemrc expr                     | notes
 ---  |---                                        |---                                       |---
 1    | **bus-ripper-symname**                    | ( bus-ripper-symname "busripper-1.sym" )
-
-
-
-
-
-
 
