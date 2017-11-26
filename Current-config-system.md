@@ -1,15 +1,29 @@
 # Old-style configuration settings
 
-## 1: lepton-schematic - [`system-gschemrc`](https://github.com/lepton-eda/lepton-eda/blob/master/schematic/lib/system-gschemrc.scm)
+## 1: lepton-schematic - [system-gschemrc](https://github.com/lepton-eda/lepton-eda/blob/master/schematic/lib/system-gschemrc.scm)
 
 #### TODO:
-- _GschemOptions::snap_mode (SNAP_STATE enum) - missed?
+- `_GschemOptions::snap_mode` (`SNAP_STATE` enum) - missing?
 <!-- - 11: text-size-->
+
+#### Files involved:
+- lepton-schematic
+  - [schematic/src/g_rc.c](https://github.com/lepton-eda/lepton-eda/blob/master/schematic/src/g_rc.c)
+  - [schematic/src/g_register.c](https://github.com/lepton-eda/lepton-eda/blob/master/schematic/src/g_register.c)
+  - [schematic/src/i_vars.c](https://github.com/lepton-eda/lepton-eda/blob/master/schematic/src/i_vars.c)
+  - [schematic/src/globals.c](https://github.com/lepton-eda/lepton-eda/blob/master/schematic/src/globals.c)
+  - [schematic/include/gschem_defines.h](https://github.com/lepton-eda/lepton-eda/blob/master/schematic/include/gschem_defines.h)
+  - [schematic/include/gschem_options.h](https://github.com/lepton-eda/lepton-eda/blob/master/schematic/include/gschem_options.h)
+
+- liblepton
+  - [liblepton/include/liblepton/defines.h](https://github.com/lepton-eda/lepton-eda/blob/master/liblepton/include/liblepton/defines.h)
+  - [liblepton/include/liblepton/geda_text_object.h](https://github.com/lepton-eda/lepton-eda/blob/master/liblepton/include/liblepton/geda_text_object.h)
+
 
 #### Tags:
 - *`ivar`*: global variable name in [schematic/src/i_vars.c](https://github.com/lepton-eda/lepton-eda/blob/master/schematic/src/i_vars.c)
-- *`topl`*: member of `struct st_gschem_toplevel` - [schematic/include/gschem_toplevel.h](https://github.com/lepton-eda/lepton-eda/blob/master/schematic/include/gschem_toplevel.h)
-- *`opt`*:  member of `struct _GschemOptions` - [schematic/include/gschem_options.h](https://github.com/lepton-eda/lepton-eda/blob/master/schematic/include/gschem_options.h)
+- *`topl`*: member of `struct st_gschem_toplevel` (typedef: `GschemToplevel`) - [schematic/include/gschem_toplevel.h](https://github.com/lepton-eda/lepton-eda/blob/master/schematic/include/gschem_toplevel.h)
+- *`opt`*:  member of `struct _GschemOptions` (typedef: `GschemOptions`) - [schematic/include/gschem_options.h](https://github.com/lepton-eda/lepton-eda/blob/master/schematic/include/gschem_options.h)
 - *`glob`*: global variable defined in [schematic/src/globals.c](https://github.com/lepton-eda/lepton-eda/blob/master/schematic/src/globals.c)
 - *`val`*:  possible values: [C value] - [Guile value] or [type]
 - *`dflt`*: default value assigned in [schematic/src/i_vars.c](https://github.com/lepton-eda/lepton-eda/blob/master/schematic/src/i_vars.c)
@@ -367,15 +381,15 @@
 
 
 #### Description (taken from system-gschemrc):
-<a id="d4"></a> 4: **net-direction-mode**: string<br /> Controlls if the net direction mode is used. This mode tries to guess<br /> the best continuation direction of a L-shape net when adding a net.<br />
+- <a id="d4"></a>4: **net-direction-mode**: string<br /> Controlls if the net direction mode is used. This mode tries to guess<br /> the best continuation direction of a L-shape net when adding a net.<br />
 
 
 
 
-## 2: liblepton
+## 2: liblepton - [system-gschemrc](https://github.com/lepton-eda/lepton-eda/blob/master/schematic/lib/system-gschemrc.scm)
 
 #### Options:
-`#`  | liblepton/src/{g_register,g_rc}.c         | system-gschemrc expr                     | notes
----  |---                                        |---                                       |---
-1    | **bus-ripper-symname**                    | ( bus-ripper-symname "busripper-1.sym" )
+`#`  |  notes  | liblepton/src/{g_register,g_rc}.c            | system-gschemrc expr                        | TODO
+-----|---------|----------------------------------------------|---------------------------------------------|------
+1    |         | **bus-ripper-symname**                       | ( bus-ripper-symname "busripper-1.sym" )
 
