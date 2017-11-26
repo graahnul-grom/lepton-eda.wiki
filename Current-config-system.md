@@ -20,7 +20,7 @@
 - *`opt`*:  member of `struct _GschemOptions` (`schematic/include/gschem_options.h`)
 - *`glob`*: global variable defined in `schematic/src/globals.c`
 - *`val`*:  possible values: [C value] - [Guile value] or [type]
-- *`vald`*: default value assigned in `schematic/src/i_vars.c`
+- *`dflt`*: default value assigned in `schematic/src/i_vars.c`
 - *`[gschem_defines]`*:   values are defined in `schematic/include/gschem_defines.h`
 - *`[defines]`*:          values are defined in `liblepton/include/liblepton/defines.h`
 - *`[geda_text_object]`*: values are defined in `liblepton/include/liblepton/geda_text_object.h`
@@ -39,52 +39,52 @@
 |    | *topl*: net_direction_mode
 |    | *val*:  TRUE  - "enabled"
 |    | *val*:  FALSE - "disabled"
-|    | *vald*: TRUE
+|    | *dflt*: TRUE
 5    | **net-selection-mode**                       | ( net-selection-mode <u>"enabled_net"</u> )
 |    | *ivar*: default_net_selection_mode
 |    | *topl*: net_selection_mode
 |    | *val*:  0 - "disabled"
 |    | *val*:  2 - "enabled_net"
 |    | *val*:  3 - "enabled_all"
-|    | *vald*: <u>0</u>
+|    | *dflt*: <u>0</u>
 6    | **zoom-with-pan**                            | ( zoom-with-pan "enabled" )
 |    | *ivar*: default_zoom_with_pan
 |    | *topl*: zoom_with_pan
 |    | *val*:  TRUE  - "enabled"
 |    | *val*:  FALSE - "disabled"
-|    | *vald*: TRUE
+|    | *dflt*: TRUE
 7    | **action-feedback-mode**                     | ( action-feedback-mode "outline" )
 |    | *ivar*: default_actionfeedback_mode
 |    | *topl*: actionfeedback_mode
 |    | *val*:  OUTLINE     - "outline"
 |    | *val*:  BOUNDINGBOX - "boundingbox"
-|    | *vald*: OUTLINE
+|    | *dflt*: OUTLINE
 |    | *[gschem_defines]*
 8    | **scrollbars**                               | ( scrollbars "enabled" )
 |    | *ivar*: default_scrollbars_flag
 |    | *topl*: scrollbars_flag
 |    | *val*:  TRUE  - "enabled"
 |    | *val*:  FALSE - "disabled"
-|    | *vald*: TRUE
+|    | *dflt*: TRUE
 9    | **embed-components**                         | ( embed-components "disabled" )
 |    | *ivar*: default_embed_complex
 |    | *topl*: embed_complex
 |    | *val*:  TRUE  - "enabled"
 |    | *val*:  FALSE - "disabled"
-|    | *vald*: FALSE
+|    | *dflt*: FALSE
 10   | **logging**                                  | ( logging "enabled" )
 |    | *ivar*: default_do_logging
 |    | *topl*: do_logging
 |    | *val*:  TRUE  - "enabled"
 |    | *val*:  FALSE - "disabled"
-|    | *vald*: TRUE
+|    | *dflt*: TRUE
 11   | **text-size**                                | ( text-size 10 )
 |    | *ivar*: default_text_size
 |    | *topl*: text_size
 |    | *val*:  [int]
 |    | *val*:  DEFAULT_TEXT_SIZE - 10
 |    | *val*:  MINIMUM_TEXT_SIZE - 1
-|    | *vald*: DEFAULT_TEXT_SIZE
+|    | *dflt*: DEFAULT_TEXT_SIZE
 |    | *[geda_text_object]*
 12   | **snap-size**                                | ( snap-size 100 )
 |    | *ivar*: default_snap_size
@@ -93,7 +93,7 @@
 |    | *val*:  DEFAULT_SNAP_SIZE - 100
 |    | *val*:  MINIMUM_SNAP_SIZE - 1
 |    | *val*:  MAXIMUM_SNAP_SIZE - 102400
-|    | *vald*: DEFAULT_SNAP_SIZE
+|    | *dflt*: DEFAULT_SNAP_SIZE
 |    | *[gschem_options]*
 13   | **text-caps-style**                          | ( text-caps-style <u>"both"</u> )
 |    | *ivar*: default_text_caps
@@ -101,7 +101,7 @@
 |    | *val*:  LOWER - "lower"
 |    | *val*:  UPPER - "upper"
 |    | *val*:  BOTH  - "both"
-|    | *vald*: <u>LOWER</u>
+|    | *dflt*: <u>LOWER</u>
 |    | *[gschem_defines]*
 14   | **logging-destination**                      | ( logging-destination "log_window" )
 |    | *ivar*: default_logging_dest
@@ -109,7 +109,7 @@
 |    | *val*:  LOG_WINDOW         - "log_window"
 |    | *val*:  STDOUT_TTY         - "tty"
 |    | *val*:  BOTH_LOGWIN_STDOUT - "both"
-|    | *vald*: LOG_WINDOW
+|    | *dflt*: LOG_WINDOW
 |    | *[defines]*
 15   | **attribute-name**                           | -
 16   | **image-color**                              | ( image-color <u>"enabled"</u> )
@@ -117,35 +117,35 @@
 |    | *topl*: image_color
 |    | *val*:  TRUE  - "enabled"
 |    | *val*:  FALSE - "disabled"
-|    | *vald*: <u>FALSE</u>
+|    | *dflt*: <u>FALSE</u>
 17   | **image-size**                               | -
 18   | **log-window**                               | ( log-window "startup" )
 |    | *ivar*: default_log_window
 |    | *topl*: log_window
 |    | *val*:  MAP_ON_STARTUP - "startup"
 |    | *val*:  MAP_LATER      - "later"
-|    | *vald*: MAP_ON_STARTUP
+|    | *dflt*: MAP_ON_STARTUP
 |    | *[gschem_defines]*
 19   | **log-window-type**                          | ( log-window-type "decorated" )
 |    | *ivar*: default_log_window_type
 |    | *topl*: log_window_type
 |    | *val*:  TRANSIENT - "transient"
 |    | *val*:  DECORATED - "decorated"
-|    | *vald*: DECORATED
+|    | *dflt*: DECORATED
 |    | *[gschem_defines]*
 20   | **third-button**                             | ( third-button "popup" )
 |    | *ivar*: default_third_button
 |    | *topl*: third_button
 |    | *val*:  POPUP_ENABLED    - "popup"
 |    | *val*:  MOUSEPAN_ENABLED - "mousepan"
-|    | *vald*: POPUP_ENABLED
+|    | *dflt*: POPUP_ENABLED
 |    | *[gschem_defines]*
 21   | **third-button-cancel**                      | ( third-button-cancel "enabled" )
 |    | *ivar*: default_third_button_cancel
 |    | *topl*: third_button_cancel
 |    | *val*:  TRUE  - "enabled"
 |    | *val*:  FALSE - "disabled"
-|    | *vald*: TRUE
+|    | *dflt*: TRUE
 22   | **middle-button**                            | ( middle-button <u>"mousepan"</u> )
 |    | *ivar*: default_middle_button
 |    | *topl*: middle_button
@@ -153,95 +153,95 @@
 |    | *val*:  REPEAT - "repeat"
 |    | *val*:  ACTION - "action"
 |    | *val*:  MID_MOUSEPAN_ENABLED - "mousepan"
-|    | *vald*: <u>HAVE_LIBSTROKE ? STROKE : REPEAT</u>
+|    | *dflt*: <u>HAVE_LIBSTROKE ? STROKE : REPEAT</u>
 |    | *[gschem_defines]*
 23   | **scroll-wheel**                             | ( scroll-wheel "classic" )
 |    | *ivar*: default_scroll_wheel
 |    | *topl*: scroll_wheel
 |    | *val*:  SCROLL_WHEEL_CLASSIC - "classic"
 |    | *val*:  SCROLL_WHEEL_GTK     - "gtk"
-|    | *vald*: SCROLL_WHEEL_CLASSIC
+|    | *dflt*: SCROLL_WHEEL_CLASSIC
 |    | *[gschem_defines]*
 24   | **net-consolidate**                          | ( net-consolidate "enabled" )
 |    | *ivar*: default_net_consolidate
 |    | *topl*: net_consolidate
 |    | *val*:  TRUE  - "enabled"
 |    | *val*:  FALSE - "disabled"
-|    | *vald*: TRUE
+|    | *dflt*: TRUE
 25   | **file-preview**                             | ( file-preview <u>"enabled"</u> )
 |    | *ivar*: default_file_preview
 |    | *topl*: file_preview
 |    | *val*:  TRUE  - "enabled"
 |    | *val*:  FALSE - "disabled"
-|    | *vald*: <u>FALSE</u>
+|    | *dflt*: <u>FALSE</u>
 26   | **enforce-hierarchy**                        | ( enforce-hierarchy "enabled" )
 |    | *ivar*: default_enforce_hierarchy
 |    | *topl*: enforce_hierarchy
 |    | *val*:  TRUE  - "enabled"
 |    | *val*:  FALSE - "disabled"
-|    | *vald*: TRUE
+|    | *dflt*: TRUE
 27   | **fast-mousepan**                            | ( fast-mousepan "enabled" )
 |    | *ivar*: default_fast_mousepan
 |    | *topl*: fast_mousepan
 |    | *val*:  TRUE  - "enabled"
 |    | *val*:  FALSE - "disabled"
-|    | *vald*: TRUE
+|    | *dflt*: TRUE
 28   | **raise-dialog-boxes-on-expose**             | ( raise-dialog-boxes-on-expose "disabled" )
 |    | *ivar*: default_raise_dialog_boxes
 |    | *topl*: raise_dialog_boxes
 |    | *val*:  TRUE  - "enabled"
 |    | *val*:  FALSE - "disabled"
-|    | *vald*: FALSE
+|    | *dflt*: FALSE
 29   | **continue-component-place**                 | ( continue-component-place "enabled" )
 |    | *ivar*: default_continue_component_place
 |    | *topl*: continue_component_place
 |    | *val*:  TRUE  - "enabled"
 |    | *val*:  FALSE - "disabled"
-|    | *vald*: TRUE
+|    | *dflt*: TRUE
 30   | **undo-levels**                              | ( undo-levels <u>10</u> )
 |    | *ivar*: default_undo_levels
 |    | *topl*: undo_levels
 |    | *val*:  [int]
 |    | *val*:  10 // if invalid
-|    | *vald*: <u>20</u>
+|    | *dflt*: <u>20</u>
 31   | **undo-control**                             | ( undo-control "enabled" )
 |    | *ivar*: default_undo_control
 |    | *topl*: undo_control
 |    | *val*:  TRUE  - "enabled"
 |    | *val*:  FALSE - "disabled"
-|    | *vald*: TRUE
+|    | *dflt*: TRUE
 32   | **undo-type**                                | ( undo-type "disk" )
 |    | *ivar*: default_undo_control
 |    | *topl*: undo_control
 |    | *val*:  UNDO_DISK   - "disk"
 |    | *val*:  UNDO_MEMORY - "memory"
-|    | *vald*: UNDO_DISK
+|    | *dflt*: UNDO_DISK
 |    | *[gschem_defines]*
 33   | **undo-panzoom**                             | ( undo-panzoom <u>"enabled"</u> )
 |    | *ivar*: default_undo_panzoom
 |    | *topl*: undo_panzoom
 |    | *val*:  TRUE  - "enabled"
 |    | *val*:  FALSE - "disabled"
-|    | *vald*: <u>FALSE</u>
+|    | *dflt*: <u>FALSE</u>
 34   | **draw-grips**                               | ( draw-grips "enabled" )
 |    | *ivar*: default_draw_grips
 |    | *topl*: draw_grips
 |    | *val*:  TRUE  - "enabled"
 |    | *val*:  FALSE - "disabled"
-|    | *vald*: TRUE
+|    | *dflt*: TRUE
 35   | **netconn-rubberband**                       | ( netconn-rubberband <u>"enabled"</u> )
 |    | *ivar*: default_netconn_rubberband
 |    | *opt*:  net_rubber_band_mode
 |    | *val*:  TRUE  - "enabled"
 |    | *val*:  FALSE - "disabled"
-|    | *vald*: <u>DEFAULT_NET_RUBBER_BAND_MODE = FALSE</u>
+|    | *dflt*: <u>DEFAULT_NET_RUBBER_BAND_MODE = FALSE</u>
 |    | *[gschem_options]*
 36   | **magnetic-net-mode**                        | ( magnetic-net-mode "enabled" )
 |    | *ivar*: default_magnetic_net_mode
 |    | *opt*:  magnetic_net_mode
 |    | *val*:  TRUE  - "enabled"
 |    | *val*:  FALSE - "disabled"
-|    | *vald*: DEFAULT_MAGNETIC_NET_MODE = TRUE
+|    | *dflt*: DEFAULT_MAGNETIC_NET_MODE = TRUE
 |    | *[gschem_options]*
 37   | **add-menu**                                 | -
 38   | **window-size**                              | ( window-size <u>900</u> <u>650</u> )
@@ -249,127 +249,127 @@
 |    | *ivar_2*: default_height
 |    | *val_1*:  [int]
 |    | *val_2*:  [int]
-|    | *vald_1*: <u>800</u>
-|    | *vald_2*: <u>600</u>
+|    | *dflt_1*: <u>800</u>
+|    | *dflt_2*: <u>600</u>
 39   | **warp-cursor**                              | ( warp-cursor "enabled" )
 |    | *ivar*: default_warp_cursor
 |    | *topl*: warp_cursor
 |    | *val*:  TRUE  - "enabled"
 |    | *val*:  FALSE - "disabled"
-|    | *vald*: TRUE
+|    | *dflt*: TRUE
 40   | **toolbars**                                 | ( toolbars "enabled" )
 |    | *ivar*: default_toolbars
 |    | *topl*: toolbars
 |    | *val*:  TRUE  - "enabled"
 |    | *val*:  FALSE - "disabled"
-|    | *vald*: TRUE
+|    | *dflt*: TRUE
 41   | **handleboxes**                              | ( handleboxes "enabled" )
 |    | *ivar*: default_handleboxes
 |    | *topl*: handleboxes
 |    | *val*:  TRUE  - "enabled"
 |    | *val*:  FALSE - "disabled"
-|    | *vald*: TRUE
+|    | *dflt*: TRUE
 42   | **bus-ripper-size**                          | ( bus-ripper-size 200 )
 |    | *ivar*: default_bus_ripper_size
 |    | *topl*: bus_ripper_size
 |    | *val*:  [int]
 |    | *val*:  200 // if invalid
-|    | *vald*: 200
+|    | *dflt*: 200
 43   | **bus-ripper-type**                          | ( bus-ripper-type "component" )
 |    | *ivar*: default_bus_ripper_type
 |    | *topl*: bus_ripper_type
 |    | *val*:  COMP_BUS_RIPPER - "component"
 |    | *val*:  NET_BUS_RIPPER  - "net"
-|    | *vald*: COMP_BUS_RIPPER
+|    | *dflt*: COMP_BUS_RIPPER
 |    | *[gschem_defines]*
 44   | **bus-ripper-rotation**                      | ( bus-ripper-rotation "non-symmetric" )
 |    | *ivar*: default_bus_ripper_rotation
 |    | *topl*: bus_ripper_rotation
 |    | *val*:  SYMMETRIC     - "symmetric"
 |    | *val*:  NON_SYMMETRIC - "non-symmetric"
-|    | *vald*: NON_SYMMETRIC
+|    | *dflt*: NON_SYMMETRIC
 |    | *[gschem_defines]*
 45   | **force-boundingbox**                        | ( force-boundingbox "disabled" )
 |    | *ivar*: default_force_boundingbox
 |    | *topl*: force_boundingbox
 |    | *val*:  TRUE  - "enabled"
 |    | *val*:  FALSE - "disabled"
-|    | *vald*: FALSE
+|    | *dflt*: FALSE
 46   | **grid-mode**                                | ( grid-mode "mesh" )
 |    | *ivar*: default_grid_mode
 |    | *opt*:  grid_mode
 |    | *val*:  GRID_MODE_NONE - "none"
 |    | *val*:  GRID_MODE_DOTS - "dots"
 |    | *val*:  GRID_MODE_MESH - "mesh"
-|    | *vald*: DEFAULT_GRID_MODE = GRID_MODE_MESH
+|    | *dflt*: DEFAULT_GRID_MODE = GRID_MODE_MESH
 |    | *[gschem_options]*
 47   | **dots-grid-dot-size**                       | ( dots-grid-dot-size 1 )
 |    | *ivar*: default_dots_grid_dot_size
 |    | *topl*: dots_grid_dot_size
 |    | *val*:  [int]
 |    | *val*:  1 // if invalid
-|    | *vald*: 1
+|    | *dflt*: 1
 48   | **dots-grid-mode**                           | ( dots-grid-mode "variable" )
 |    | *ivar*: default_dots_grid_mode
 |    | *topl*: dots_grid_mode
 |    | *val*:  DOTS_GRID_VARIABLE_MODE - "variable"
 |    | *val*:  DOTS_GRID_FIXED_MODE    - "fixed"
-|    | *vald*: DOTS_GRID_VARIABLE_MODE
+|    | *dflt*: DOTS_GRID_VARIABLE_MODE
 |    | *[gschem_defines]*
 49   | **dots-grid-fixed-threshold**                | ( dots-grid-fixed-threshold 10 )
 |    | *ivar*: default_dots_grid_fixed_threshold
 |    | *topl*: dots_grid_fixed_threshold
 |    | *val*:  [int]
 |    | *val*:  10 // if invalid
-|    | *vald*: 10
+|    | *dflt*: 10
 50   | **mesh-grid-display-threshold**              | ( mesh-grid-display-threshold 3 )
 |    | *ivar*: default_mesh_grid_display_threshold
 |    | *topl*: mesh_grid_display_threshold
 |    | *val*:  [int]
 |    | *val*:  3 // if invalid
-|    | *vald*: 3
+|    | *dflt*: 3
 51   | **add-attribute-offset**                     | ( add-attribute-offset 50 )
 |    | *ivar*: default_add_attribute_offset
 |    | *topl*: add_attribute_offset
 |    | *val*:  [int]
 |    | *val*:  50 // if invalid
-|    | *vald*: 50
+|    | *dflt*: 50
 52   | **mousepan-gain**                            | ( mousepan-gain <u>1</u> )
 |    | *ivar*: default_mousepan_gain
 |    | *topl*: mousepan_gain
 |    | *val*:  [int]
 |    | *val*:  5 // if invalid
-|    | *vald*: <u>5</u>
+|    | *dflt*: <u>5</u>
 53   | **keyboardpan-gain**                         | ( keyboardpan-gain 20 )
 |    | *ivar*: default_keyboardpan_gain
 |    | *topl*: keyboardpan_gain
 |    | *val*:  [int]
 |    | *val*:  20 // if invalid
-|    | *vald*: 20
+|    | *dflt*: 20
 54   | **select-slack-pixels**                      | ( select-slack-pixels 10 )
 |    | *ivar*: default_select_slack_pixels
 |    | *topl*: select_slack_pixels
 |    | *val*:  [int]
 |    | *val*:  4 // if invalid
-|    | *vald*: <u>4</u>
+|    | *dflt*: <u>4</u>
 55   | **zoom-gain**                                | ( zoom-gain 20 )
 |    | *ivar*: default_zoom_gain
 |    | *topl*: zoom_gain
 |    | *val*:  [int]
 |    | *val*:  20 // if invalid
-|    | *vald*: 20
+|    | *dflt*: 20
 56   | **scrollpan-steps**                          | ( scrollpan-steps 8 )
 |    | *ivar*: default_scrollpan_steps
 |    | *topl*: scrollpan_steps
 |    | *val*:  [int]
 |    | *val*:  8 // if invalid
-|    | *vald*: 8
+|    | *dflt*: 8
 57   | **auto-save-interval**                       | ( auto-save-interval 120 )
 |    | *ivar*: default_auto_save_interval
 |    | *topl*: auto_save_interval
 |    | *val*:  [int]
 |    | *val*:  120 // if invalid
-|    | *vald*: 120
+|    | *dflt*: 120
 
 
 
