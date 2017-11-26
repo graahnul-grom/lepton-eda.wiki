@@ -3,15 +3,6 @@
 ## 1: lepton-schematic
 
 #### TODO:
-- 30: undo-levels
-- 35: netconn-rubberband
-- 36: magnetic-net-mode
-- 42: bus-ripper-size
-- 46: grid-mode
-- 47: dots-grid-dot-size
-- 49: dots-grid-fixed-threshold
-- 50: mesh-grid-display-threshold
-- 52: mousepan-gain
 <!-- - 11: text-size-->
 
 #### Tags:
@@ -203,7 +194,7 @@
 |    | *ivar*: default_undo_levels
 |    | *topl*: undo_levels
 |    | *val*:  [int]
-|    | *val*:  10 // if invalid
+|    | *fbck*: 10
 |    | *dflt*: <u>20</u>
 31   | **undo-control**                             | ( undo-control "enabled" )
 |    | *ivar*: default_undo_control
@@ -274,7 +265,7 @@
 |    | *ivar*: default_bus_ripper_size
 |    | *topl*: bus_ripper_size
 |    | *val*:  [int]
-|    | *val*:  200 // if invalid
+|    | *fbck*: 200
 |    | *dflt*: 200
 43   | **bus-ripper-type**                          | ( bus-ripper-type "component" )
 |    | *ivar*: default_bus_ripper_type
@@ -308,7 +299,7 @@
 |    | *ivar*: default_dots_grid_dot_size
 |    | *topl*: dots_grid_dot_size
 |    | *val*:  [int]
-|    | *val*:  1 // if invalid
+|    | *fbck*: 1
 |    | *dflt*: 1
 48   | **dots-grid-mode**                           | ( dots-grid-mode "variable" )
 |    | *ivar*: default_dots_grid_mode
@@ -321,55 +312,55 @@
 |    | *ivar*: default_dots_grid_fixed_threshold
 |    | *topl*: dots_grid_fixed_threshold
 |    | *val*:  [int]
-|    | *val*:  10 // if invalid
+|    | *fbck*: 10
 |    | *dflt*: 10
 50   | **mesh-grid-display-threshold**              | ( mesh-grid-display-threshold 3 )
 |    | *ivar*: default_mesh_grid_display_threshold
 |    | *topl*: mesh_grid_display_threshold
 |    | *val*:  [int]
-|    | *val*:  3 // if invalid
+|    | *fbck*: 3
 |    | *dflt*: 3
 51   | **add-attribute-offset**                     | ( add-attribute-offset 50 )
 |    | *ivar*: default_add_attribute_offset
 |    | *topl*: add_attribute_offset
 |    | *val*:  [int]
-|    | *val*:  50 // if invalid
+|    | *fbck*: 50
 |    | *dflt*: 50
 52   | **mousepan-gain**                            | ( mousepan-gain <u>1</u> )
 |    | *ivar*: default_mousepan_gain
 |    | *topl*: mousepan_gain
 |    | *val*:  [int]
-|    | *val*:  5 // if invalid
+|    | *fbck*: 5
 |    | *dflt*: <u>5</u>
 53   | **keyboardpan-gain**                         | ( keyboardpan-gain 20 )
 |    | *ivar*: default_keyboardpan_gain
 |    | *topl*: keyboardpan_gain
 |    | *val*:  [int]
-|    | *val*:  20 // if invalid
+|    | *fbck*: 20
 |    | *dflt*: 20
 54   | **select-slack-pixels**                      | ( select-slack-pixels 10 )
 |    | *ivar*: default_select_slack_pixels
 |    | *topl*: select_slack_pixels
 |    | *val*:  [int]
-|    | *val*:  4 // if invalid
+|    | *fbck*: 4
 |    | *dflt*: <u>4</u>
 55   | **zoom-gain**                                | ( zoom-gain 20 )
 |    | *ivar*: default_zoom_gain
 |    | *topl*: zoom_gain
 |    | *val*:  [int]
-|    | *val*:  20 // if invalid
+|    | *fbck*: 20
 |    | *dflt*: 20
 56   | **scrollpan-steps**                          | ( scrollpan-steps 8 )
 |    | *ivar*: default_scrollpan_steps
 |    | *topl*: scrollpan_steps
 |    | *val*:  [int]
-|    | *val*:  8 // if invalid
+|    | *fbck*: 8
 |    | *dflt*: 8
 57   | **auto-save-interval**                       | ( auto-save-interval 120 )
 |    | *ivar*: default_auto_save_interval
 |    | *topl*: auto_save_interval
 |    | *val*:  [int]
-|    | *val*:  120 // if invalid
+|    | *fbck*: 120
 |    | *dflt*: 120
 
 
