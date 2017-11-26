@@ -21,6 +21,7 @@
 - *`glob`*: global variable defined in `schematic/src/globals.c`
 - *`val`*:  possible values: [C value] - [Guile value] or [type]
 - *`dflt`*: default value assigned in `schematic/src/i_vars.c`
+- *`fbck`*: fallback value
 - *`[gschem_defines]`*:   values are defined in `schematic/include/gschem_defines.h`
 - *`[defines]`*:          values are defined in `liblepton/include/liblepton/defines.h`
 - *`[geda_text_object]`*: values are defined in `liblepton/include/liblepton/geda_text_object.h`
