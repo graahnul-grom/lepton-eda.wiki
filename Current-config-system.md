@@ -112,52 +112,52 @@
 
 
 #### D: Members of `struct _GschemOptions` (`schematic/include/gschem_options.h`):
-`#`  |  notes  | g_register.c, g_rc.c                         | system-gschemrc expr                        | TODO
------|---------|----------------------------------------------|---------------------------------------------|------
-10   |         | **snap-size**                                | ( snap-size 100 )
-|    |         | *ivar*: default_snap_size
-|    |         | *opt*:  snap_size
-|    |         | *val*:  [int]
-|    |         | *val*:  MINIMUM_SNAP_SIZE = 1
-|    |         | *val*:  MAXIMUM_SNAP_SIZE = 102400
-|    |`[H]`    | *fbck*: 100
-|    |         | *dflt*: DEFAULT_SNAP_SIZE = 100
-|    |         | *[gschem_options]*
-11   |         | **netconn-rubberband**                       | ( netconn-rubberband <u>"enabled"</u> )
-|    |         | *ivar*: default_netconn_rubberband
-|    |         | *opt*:  net_rubber_band_mode
-|    |         | *val*:  TRUE  - "enabled"
-|    |         | *val*:  FALSE - "disabled"
-|    |         | *dflt*: <u>DEFAULT_NET_RUBBER_BAND_MODE = FALSE</u>
-|    |         | *[gschem_options]*
-12   |         | **magnetic-net-mode**                        | ( magnetic-net-mode "enabled" )
-|    |         | *ivar*: default_magnetic_net_mode
-|    |         | *opt*:  magnetic_net_mode
-|    |         | *val*:  TRUE  - "enabled"
-|    |         | *val*:  FALSE - "disabled"
-|    |         | *dflt*: DEFAULT_MAGNETIC_NET_MODE = TRUE
-|    |         | *[gschem_options]*
-13   |         | **grid-mode**                                | ( grid-mode "mesh" )
-|    |         | *ivar*: default_grid_mode
-|    |         | *opt*:  grid_mode
-|    |         | *val*:  GRID_MODE_NONE - "none"
-|    |         | *val*:  GRID_MODE_DOTS - "dots"
-|    |         | *val*:  GRID_MODE_MESH - "mesh"
-|    |         | *dflt*: DEFAULT_GRID_MODE = GRID_MODE_MESH
-|    |         | *[gschem_options]*
+`#`         |  notes  | g_register.c, g_rc.c                         | system-gschemrc expr                        | TODO
+------------|---------|----------------------------------------------|---------------------------------------------|------
+[10](#d10)  |         | **snap-size**                                | ( snap-size 100 )
+|           |         | *ivar*: default_snap_size
+|           |         | *opt*:  snap_size
+|           |         | *val*:  [int]
+|           |         | *val*:  MINIMUM_SNAP_SIZE = 1
+|           |         | *val*:  MAXIMUM_SNAP_SIZE = 102400
+|           |`[H]`    | *fbck*: 100
+|           |         | *dflt*: DEFAULT_SNAP_SIZE = 100
+|           |         | *[gschem_options]*
+[11](#d11)  |         | **netconn-rubberband**                       | ( netconn-rubberband <u>"enabled"</u> )
+|           |         | *ivar*: default_netconn_rubberband
+|           |         | *opt*:  net_rubber_band_mode
+|           |         | *val*:  TRUE  - "enabled"
+|           |         | *val*:  FALSE - "disabled"
+|           |         | *dflt*: <u>DEFAULT_NET_RUBBER_BAND_MODE = FALSE</u>
+|           |         | *[gschem_options]*
+[12](#d12)  |         | **magnetic-net-mode**                        | ( magnetic-net-mode "enabled" )
+|           |         | *ivar*: default_magnetic_net_mode
+|           |         | *opt*:  magnetic_net_mode
+|           |         | *val*:  TRUE  - "enabled"
+|           |         | *val*:  FALSE - "disabled"
+|           |         | *dflt*: DEFAULT_MAGNETIC_NET_MODE = TRUE
+|           |         | *[gschem_options]*
+[13](#d13)  |         | **grid-mode**                                | ( grid-mode "mesh" )
+|           |         | *ivar*: default_grid_mode
+|           |         | *opt*:  grid_mode
+|           |         | *val*:  GRID_MODE_NONE - "none"
+|           |         | *val*:  GRID_MODE_DOTS - "dots"
+|           |         | *val*:  GRID_MODE_MESH - "mesh"
+|           |         | *dflt*: DEFAULT_GRID_MODE = GRID_MODE_MESH
+|           |         | *[gschem_options]*
 <br />
 <br />
 
 
 #### E: Members of  `struct st_gschem_toplevel` (`schematic/include/gschem_toplevel.h`):
-`#`  |  notes  | g_register.c, g_rc.c                         | system-gschemrc expr                        | TODO
------|---------|----------------------------------------------|---------------------------------------------|------
-[14](#d14)   |         | **net-direction-mode**                       | ( net-direction-mode "enabled" )
-|    |         | *ivar*: default_net_direction_mode
-|    |         | *topl*: net_direction_mode
-|    |         | *val*:  TRUE  - "enabled"
-|    |         | *val*:  FALSE - "disabled"
-|    |         | *dflt*: TRUE
+`#`         |  notes  | g_register.c, g_rc.c                         | system-gschemrc expr                        | TODO
+------------|---------|----------------------------------------------|---------------------------------------------|------
+[14](#d14)  |         | **net-direction-mode**                       | ( net-direction-mode "enabled" )
+|           |         | *ivar*: default_net_direction_mode
+|           |         | *topl*: net_direction_mode
+|           |         | *val*:  TRUE  - "enabled"
+|           |         | *val*:  FALSE - "disabled"
+|           |         | *dflt*: TRUE
 15   |         | **net-selection-mode**                       | ( net-selection-mode <u>"enabled_net"</u> )
 |    |         | *ivar*: default_net_selection_mode
 |    |`[H]`    | *topl*: net_selection_mode
@@ -476,6 +476,23 @@ Controls if a backup copy is made every "interval" seconds.<br />
 Note that the backup copy is made when you make some change to the schematic,<br />
 and there were more than "interval" seconds from the last autosave.<br />
 Autosaving will not be allowed if setting it to zero.<br />
+
+
+- <a id="d10"></a>10: **snap-size**: number<br />
+Sets the default grid spacing at start-up of gschem.<br />
+
+
+- <a id="d11"></a>11: **netconn-rubberband**: string<br />
+Controls if net connections are maintained when you move a connecting component or net.<br />
+
+
+- <a id="d12"></a>12: **magnetic-net-mode**: string<br />
+Controls the initial setting of the magnetic net mode. The magnetic<br />
+net mode marks a possible connection that is close to the current cursor position<br />
+
+
+- <a id="d13"></a>13: **grid-mode**<br />
+The grid-mode keyword controls which mode of grid is used by default in gschem.<br />
 
 
 - <a id="d14"></a>14: **net-direction-mode**: string<br />
