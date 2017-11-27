@@ -41,7 +41,7 @@
 #### A: The only option from `system-gschemrc` implemented in `liblepton`:
 `#`  |  notes  | liblepton/src/{g_register,g_rc}.c            | system-gschemrc expr                        | TODO
 -----|---------|----------------------------------------------|---------------------------------------------|------
-1    |         | **bus-ripper-symname**                       | ( bus-ripper-symname "busripper-1.sym" )
+[1](#d1)    |         | **bus-ripper-symname**                       | ( bus-ripper-symname "busripper-1.sym" )
 <br />
 <br />
 
@@ -49,7 +49,7 @@
 #### B: Global variables defined in `schematic/src/globals.c`:
 `#`  |  notes  | g_register.c, g_rc.c                         | system-gschemrc expr                        | TODO
 -----|---------|----------------------------------------------|---------------------------------------------|------
-2    |         | **logging-destination**                      | ( logging-destination "log_window" )
+[2](#d2)    |         | **logging-destination**                      | ( logging-destination "log_window" )
 |    |         | *ivar*: default_logging_dest
 |    |         | *glob*: logging_dest
 |    |         | *val*:  LOG_WINDOW         - "log_window"
@@ -64,14 +64,14 @@
 #### C: Global variables defined in `schematic/src/i_vars.c`:
 `#`  |  notes  | g_register.c, g_rc.c                         | system-gschemrc expr                        | TODO
 -----|---------|----------------------------------------------|---------------------------------------------|------
-3    |`[H]`    | **window-size**                              | ( window-size <u>900</u> <u>650</u> )
+[3](#d3)    |`[H]`    | **window-size**                              | ( window-size <u>900</u> <u>650</u> )
 |    |         | *ivar_1*: default_width
 |    |         | *ivar_2*: default_height
 |    |         | *val_1*:  [int]
 |    |         | *val_2*:  [int]
 |    |         | *dflt_1*: <u>800</u>
 |    |         | *dflt_2*: <u>600</u>
-4    |`[H]`    | **mousepan-gain**                            | ( mousepan-gain <u>1</u> )
+[4](#d4)    |`[H]`    | **mousepan-gain**                            | ( mousepan-gain <u>1</u> )
 |    |         | *ivar*: default_mousepan_gain
 |    |         | *topl*: mousepan_gain
 |    |         | *val*:  [int]
@@ -152,7 +152,7 @@
 #### E: Members of  `struct st_gschem_toplevel` (`schematic/include/gschem_toplevel.h`):
 `#`  |  notes  | g_register.c, g_rc.c                         | system-gschemrc expr                        | TODO
 -----|---------|----------------------------------------------|---------------------------------------------|------
-14   |         | **net-direction-mode**                       | ( net-direction-mode "enabled" )
+[14](#d14)   |         | **net-direction-mode**                       | ( net-direction-mode "enabled" )
 |    |         | *ivar*: default_net_direction_mode
 |    |         | *topl*: net_direction_mode
 |    |         | *val*:  TRUE  - "enabled"
@@ -409,7 +409,44 @@
 
 
 #### Description (taken from `system-gschemrc`):
-- <a id="d14"></a>14: **net-direction-mode**: string<br /> Controlls if the net direction mode is used. This mode tries to guess<br /> the best continuation direction of a L-shape net when adding a net.<br />
+
+- <a id="d1"></a>1: **bus-ripper-symname**: Bus ripper controls<br />
+The following keywords control the auto bus ripper addition code<br />
+  - bus-ripper-size:    Sets the size of the auto bus rippers.
+  - bus-ripper-type:    Sets the bus ripper type either a "component" or plain "net"
+  - bus-ripper-symname: If above is set to component, specify the symbol name.
+                          The symbol must exist in a component library
+  - bus-ripper-rotation: Either "symmetric" or "non-symmetric".  This deals
+                           with how the bus ripper symbol is rotated when it
+                           is auto added to a schematic.
+
+- <a id="d2"></a>2: **logging-destination**: string<br />
+Specifies where log message go during run time.<br />
+Possible options are:<br />
+  - log_window:      The log window (if it's visible)
+  - tty:             The stdout of the terminal where gschem was run from
+  - both:            Both of the above locations
+<br />Message are always written to the log file (unless logging is disabled)<br />
+by the above keyword<br />
+
+
+- <a id="d3"></a>3: **window-size**: width height<br />
+Specifies the size of the drawing area window.  The width and height<br />
+are specified in pixels and do not include the three menu bars and<br />
+scrollbars (so the window will be larger than the specified<br />
+measurements). Try to keep an aspect ratio of 1.333333 if at all possible.<br />
+These numbers are NOT the true size of the window, but of the drawing area.<br />
+
+
+- <a id="d4"></a>4: **mousepan-gain**: integer<br />
+Controls how much the display pans when using mousepan.  A larger value<br />
+provides greater pan distance when moving the mouse, while a smaller value<br />
+provides a smoother, but smaller pan distance when moving the mouse.<br />
+
+
+- <a id="d14"></a>14: **net-direction-mode**: string<br />
+Controlls if the net direction mode is used. This mode tries to guess<br />
+the best continuation direction of a L-shape net when adding a net.<br />
 <br />
 <br />
 
