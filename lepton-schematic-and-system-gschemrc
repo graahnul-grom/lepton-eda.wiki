@@ -38,8 +38,7 @@ It's intended to assist us in migration to new configuration system.
 #### Notes:
 - `[H]`: values are hardcoded (e.g. numbers are used instead of `#define`'d constants)
 - `[N]`: not implemented
-
-
+<br />
 <br />
 
 
