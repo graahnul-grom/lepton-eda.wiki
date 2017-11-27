@@ -1,6 +1,6 @@
-# Old-style configuration settings
+# Old-style configuration settings in `system-gschemrc`
 
-## 1: lepton-schematic - [system-gschemrc](https://github.com/lepton-eda/lepton-eda/blob/master/schematic/lib/system-gschemrc.scm)
+## 1: lepton-schematic \<\> [system-gschemrc](https://github.com/lepton-eda/lepton-eda/blob/master/schematic/lib/system-gschemrc.scm)
 
 #### TODO:
 - `_GschemOptions::snap_mode` (`SNAP_STATE` enum) - missing?
@@ -8,8 +8,8 @@
 
 #### Files involved:
 - lepton-schematic
-  - [schematic/src/g_rc.c](https://github.com/lepton-eda/lepton-eda/blob/master/schematic/src/g_rc.c)
   - [schematic/src/g_register.c](https://github.com/lepton-eda/lepton-eda/blob/master/schematic/src/g_register.c)
+  - [schematic/src/g_rc.c](https://github.com/lepton-eda/lepton-eda/blob/master/schematic/src/g_rc.c)
   - [schematic/src/i_vars.c](https://github.com/lepton-eda/lepton-eda/blob/master/schematic/src/i_vars.c)
   - [schematic/src/globals.c](https://github.com/lepton-eda/lepton-eda/blob/master/schematic/src/globals.c)
   - [schematic/include/gschem_defines.h](https://github.com/lepton-eda/lepton-eda/blob/master/schematic/include/gschem_defines.h)
@@ -24,8 +24,11 @@
 - *`ivar`*: global variable name in [schematic/src/i_vars.c](https://github.com/lepton-eda/lepton-eda/blob/master/schematic/src/i_vars.c)
 - *`topl`*: member of `struct st_gschem_toplevel` (typedef: `GschemToplevel`) - [schematic/include/gschem_toplevel.h](https://github.com/lepton-eda/lepton-eda/blob/master/schematic/include/gschem_toplevel.h)
 - *`opt`*:  member of `struct _GschemOptions` (typedef: `GschemOptions`) - [schematic/include/gschem_options.h](https://github.com/lepton-eda/lepton-eda/blob/master/schematic/include/gschem_options.h)
-- *`glob`*: global variable defined in [schematic/src/globals.c](https://github.com/lepton-eda/lepton-eda/blob/master/schematic/src/globals.c)
-- *`val`*:  possible values: [C value] - [Guile value] or [type]
+- *`glob`*: global variable defined in [schematic/src/globals.c](https://github.com/lepton-eda/lepton-eda/blob/master/schematic/src/globals.c)<br />
+        Only for #14 (global var: `logging_dest`, *ivar*: `default_logging_dest`, option: `logging-destination`)<br />
+        extern decl: [liblepton/include/liblepton/globals.h](https://github.com/lepton-eda/lepton-eda/blob/master/liblepton/include/liblepton/globals.h)<br />
+        extern decl: [schematic/include/globals.h](https://github.com/lepton-eda/lepton-eda/blob/master/schematic/include/globals.h)
+- *`val`*:  values: [C value] - [Guile value] or [type] or one of possible values per entry
 - *`dflt`*: default value assigned in [schematic/src/i_vars.c](https://github.com/lepton-eda/lepton-eda/blob/master/schematic/src/i_vars.c)
 - *`fbck`*: fallback value
 - *`[gschem_defines]`*:   values are defined in [schematic/include/gschem_defines.h](https://github.com/lepton-eda/lepton-eda/blob/master/schematic/include/gschem_defines.h)
@@ -33,14 +36,120 @@
 - *`[geda_text_object]`*: values are defined in [liblepton/include/liblepton/geda_text_object.h](https://github.com/lepton-eda/lepton-eda/blob/master/liblepton/include/liblepton/geda_text_object.h)
 - *`[gschem_options]`*:   values are defined in [schematic/include/gschem_options.h](https://github.com/lepton-eda/lepton-eda/blob/master/schematic/include/gschem_options.h)
 - <u>underlined</u>:      default values set in `i_vars.c` and `system-gschemrc` are different
-- *`[hcod]`*:             default and/or fallback values are hardcoded
 
-#### Options:
-`#`  |  notes  | schematic/src/{g_register,g_rc}.c            | system-gschemrc expr                        | TODO
+#### Notes:
+- `[H]`: values are hardcoded (e.g. numbers are used instead of `#define`'d constants)
+
+
+<br />
+
+
+#### 1A: Global variables defined in `schematic/src/globals.c`:
+`#`  |  notes  | g_register.c, g_rc.c                         | system-gschemrc expr                        | TODO
 -----|---------|----------------------------------------------|---------------------------------------------|------
-1    |         | **gschem-version**                           | -
-2    |         | **display-color-map**                        | -
-3    |         | **display-outline-color-map**                | -
+14   |         | **logging-destination**                      | ( logging-destination "log_window" )
+|    |         | *ivar*: default_logging_dest
+|    |         | *glob*: logging_dest
+|    |         | *val*:  LOG_WINDOW         - "log_window"
+|    |         | *val*:  STDOUT_TTY         - "tty"
+|    |         | *val*:  BOTH_LOGWIN_STDOUT - "both"
+|    |         | *dflt*: LOG_WINDOW
+|    |         | *[defines]*
+<br />
+<br />
+
+
+#### 1B: Global variables defined in `schematic/src/i_vars.c`:
+`#`  |  notes  | g_register.c, g_rc.c                         | system-gschemrc expr                        | TODO
+-----|---------|----------------------------------------------|---------------------------------------------|------
+38   |`[H]`    | **window-size**                              | ( window-size <u>900</u> <u>650</u> )
+|    |         | *ivar_1*: default_width
+|    |         | *ivar_2*: default_height
+|    |         | *val_1*:  [int]
+|    |         | *val_2*:  [int]
+|    |         | *dflt_1*: <u>800</u>
+|    |         | *dflt_2*: <u>600</u>
+52   |`[H]`    | **mousepan-gain**                            | ( mousepan-gain <u>1</u> )
+|    |         | *ivar*: default_mousepan_gain
+|    |         | *topl*: mousepan_gain
+|    |         | *val*:  [int]
+|    |         | *fbck*: 5
+|    |         | *dflt*: <u>5</u>
+53   |`[H]`    | **keyboardpan-gain**                         | ( keyboardpan-gain 20 )
+|    |         | *ivar*: default_keyboardpan_gain
+|    |         | *topl*: keyboardpan_gain
+|    |         | *val*:  [int]
+|    |         | *fbck*: 20
+|    |         | *dflt*: 20
+54   |`[H]`    | **select-slack-pixels**                      | ( select-slack-pixels <u>10</u> )
+|    |         | *ivar*: default_select_slack_pixels
+|    |         | *topl*: select_slack_pixels
+|    |         | *val*:  [int]
+|    |         | *fbck*: 4
+|    |         | *dflt*: <u>4</u>
+55   |`[H]`    | **zoom-gain**                                | ( zoom-gain 20 )
+|    |         | *ivar*: default_zoom_gain
+|    |         | *topl*: zoom_gain
+|    |         | *val*:  [int]
+|    |         | *fbck*: 20
+|    |         | *dflt*: 20
+56   |`[H]`    | **scrollpan-steps**                          | ( scrollpan-steps 8 )
+|    |         | *ivar*: default_scrollpan_steps
+|    |         | *topl*: scrollpan_steps
+|    |         | *val*:  [int]
+|    |         | *fbck*: 8
+|    |         | *dflt*: 8
+57   |`[H]`    | **auto-save-interval**                       | ( auto-save-interval 120 )
+|    |         | *ivar*: default_auto_save_interval
+|    |         | *topl*: auto_save_interval
+|    |         | *val*:  [int]
+|    |         | *fbck*: 120
+|    |         | *dflt*: 120
+<br />
+<br />
+
+
+#### 1C: Members of `struct _GschemOptions` (`schematic/include/gschem_options.h`):
+`#`  |  notes  | g_register.c, g_rc.c                         | system-gschemrc expr                        | TODO
+-----|---------|----------------------------------------------|---------------------------------------------|------
+12   |         | **snap-size**                                | ( snap-size 100 )
+|    |         | *ivar*: default_snap_size
+|    |         | *opt*:  snap_size
+|    |         | *val*:  [int]
+|    |         | *val*:  MINIMUM_SNAP_SIZE = 1
+|    |         | *val*:  MAXIMUM_SNAP_SIZE = 102400
+|    |`[H]`    | *fbck*: 100
+|    |         | *dflt*: DEFAULT_SNAP_SIZE = 100
+|    |         | *[gschem_options]*
+35   |         | **netconn-rubberband**                       | ( netconn-rubberband <u>"enabled"</u> )
+|    |         | *ivar*: default_netconn_rubberband
+|    |         | *opt*:  net_rubber_band_mode
+|    |         | *val*:  TRUE  - "enabled"
+|    |         | *val*:  FALSE - "disabled"
+|    |         | *dflt*: <u>DEFAULT_NET_RUBBER_BAND_MODE = FALSE</u>
+|    |         | *[gschem_options]*
+36   |         | **magnetic-net-mode**                        | ( magnetic-net-mode "enabled" )
+|    |         | *ivar*: default_magnetic_net_mode
+|    |         | *opt*:  magnetic_net_mode
+|    |         | *val*:  TRUE  - "enabled"
+|    |         | *val*:  FALSE - "disabled"
+|    |         | *dflt*: DEFAULT_MAGNETIC_NET_MODE = TRUE
+|    |         | *[gschem_options]*
+46   |         | **grid-mode**                                | ( grid-mode "mesh" )
+|    |         | *ivar*: default_grid_mode
+|    |         | *opt*:  grid_mode
+|    |         | *val*:  GRID_MODE_NONE - "none"
+|    |         | *val*:  GRID_MODE_DOTS - "dots"
+|    |         | *val*:  GRID_MODE_MESH - "mesh"
+|    |         | *dflt*: DEFAULT_GRID_MODE = GRID_MODE_MESH
+|    |         | *[gschem_options]*
+<br />
+<br />
+
+
+#### 1D: Members of  `struct st_gschem_toplevel` (`schematic/include/gschem_toplevel.h`):
+`#`  |  notes  | g_register.c, g_rc.c                         | system-gschemrc expr                        | TODO
+-----|---------|----------------------------------------------|---------------------------------------------|------
 4    |         | **net-direction-mode**                       | ( net-direction-mode "enabled" )
 |    |         | *ivar*: default_net_direction_mode
 |    |         | *topl*: net_direction_mode
@@ -49,7 +158,7 @@
 |    |         | *dflt*: TRUE
 5    |         | **net-selection-mode**                       | ( net-selection-mode <u>"enabled_net"</u> )
 |    |         | *ivar*: default_net_selection_mode
-|    |         | *topl*: net_selection_mode
+|    |`[H]`    | *topl*: net_selection_mode
 |    |         | *val*:  0 - "disabled"
 |    |         | *val*:  2 - "enabled_net"
 |    |         | *val*:  3 - "enabled_all"
@@ -89,19 +198,9 @@
 |    |         | *ivar*: default_text_size
 |    |         | *topl*: text_size
 |    |         | *val*:  [int]
-|    |         | *val*:  DEFAULT_TEXT_SIZE - 10
-|    |         | *val*:  MINIMUM_TEXT_SIZE - 1
-|    |         | *dflt*: DEFAULT_TEXT_SIZE
+|    |         | *val*:  MINIMUM_TEXT_SIZE = 1
+|    |         | *dflt*: DEFAULT_TEXT_SIZE = 10
 |    |         | *[geda_text_object]*
-12   |         | **snap-size**                                | ( snap-size 100 )
-|    |         | *ivar*: default_snap_size
-|    |         | *opt*:  snap_size
-|    |         | *val*:  [int]
-|    |         | *val*:  DEFAULT_SNAP_SIZE - 100
-|    |         | *val*:  MINIMUM_SNAP_SIZE - 1
-|    |         | *val*:  MAXIMUM_SNAP_SIZE - 102400
-|    |         | *dflt*: DEFAULT_SNAP_SIZE
-|    |         | *[gschem_options]*
 13   |         | **text-caps-style**                          | ( text-caps-style <u>"both"</u> )
 |    |         | *ivar*: default_text_caps
 |    |         | *topl*: text_caps
@@ -110,22 +209,12 @@
 |    |         | *val*:  BOTH  - "both"
 |    |         | *dflt*: <u>LOWER</u>
 |    |         | *[gschem_defines]*
-14   |         | **logging-destination**                      | ( logging-destination "log_window" )
-|    |         | *ivar*: default_logging_dest
-|    |         | *glob*: logging_dest
-|    |         | *val*:  LOG_WINDOW         - "log_window"
-|    |         | *val*:  STDOUT_TTY         - "tty"
-|    |         | *val*:  BOTH_LOGWIN_STDOUT - "both"
-|    |         | *dflt*: LOG_WINDOW
-|    |         | *[defines]*
-15   |         | **attribute-name**                           | -
 16   |         | **image-color**                              | ( image-color <u>"enabled"</u> )
 |    |         | *ivar*: default_image_color
 |    |         | *topl*: image_color
 |    |         | *val*:  TRUE  - "enabled"
 |    |         | *val*:  FALSE - "disabled"
 |    |         | *dflt*: <u>FALSE</u>
-17   |         | **image-size**                               | -
 18   |         | **log-window**                               | ( log-window "startup" )
 |    |         | *ivar*: default_log_window
 |    |         | *topl*: log_window
@@ -205,7 +294,7 @@
 |    |         | *val*:  TRUE  - "enabled"
 |    |         | *val*:  FALSE - "disabled"
 |    |         | *dflt*: TRUE
-30   |         | **undo-levels**                              | ( undo-levels <u>10</u> )
+30   |`[H]`    | **undo-levels**                              | ( undo-levels <u>10</u> )
 |    |         | *ivar*: default_undo_levels
 |    |         | *topl*: undo_levels
 |    |         | *val*:  [int]
@@ -236,28 +325,6 @@
 |    |         | *val*:  TRUE  - "enabled"
 |    |         | *val*:  FALSE - "disabled"
 |    |         | *dflt*: TRUE
-35   |         | **netconn-rubberband**                       | ( netconn-rubberband <u>"enabled"</u> )
-|    |         | *ivar*: default_netconn_rubberband
-|    |         | *opt*:  net_rubber_band_mode
-|    |         | *val*:  TRUE  - "enabled"
-|    |         | *val*:  FALSE - "disabled"
-|    |         | *dflt*: <u>DEFAULT_NET_RUBBER_BAND_MODE = FALSE</u>
-|    |         | *[gschem_options]*
-36   |         | **magnetic-net-mode**                        | ( magnetic-net-mode "enabled" )
-|    |         | *ivar*: default_magnetic_net_mode
-|    |         | *opt*:  magnetic_net_mode
-|    |         | *val*:  TRUE  - "enabled"
-|    |         | *val*:  FALSE - "disabled"
-|    |         | *dflt*: DEFAULT_MAGNETIC_NET_MODE = TRUE
-|    |         | *[gschem_options]*
-37   |         | **add-menu**                                 | -
-38   |         | **window-size**                              | ( window-size <u>900</u> <u>650</u> )
-|    |         | *ivar_1*: default_width
-|    |         | *ivar_2*: default_height
-|    |         | *val_1*:  [int]
-|    |         | *val_2*:  [int]
-|    |         | *dflt_1*: <u>800</u>
-|    |         | *dflt_2*: <u>600</u>
 39   |         | **warp-cursor**                              | ( warp-cursor "enabled" )
 |    |         | *ivar*: default_warp_cursor
 |    |         | *topl*: warp_cursor
@@ -276,7 +343,7 @@
 |    |         | *val*:  TRUE  - "enabled"
 |    |         | *val*:  FALSE - "disabled"
 |    |         | *dflt*: TRUE
-42   |         | **bus-ripper-size**                          | ( bus-ripper-size 200 )
+42   |`[H]`    | **bus-ripper-size**                          | ( bus-ripper-size 200 )
 |    |         | *ivar*: default_bus_ripper_size
 |    |         | *topl*: bus_ripper_size
 |    |         | *val*:  [int]
@@ -302,15 +369,7 @@
 |    |         | *val*:  TRUE  - "enabled"
 |    |         | *val*:  FALSE - "disabled"
 |    |         | *dflt*: FALSE
-46   |         | **grid-mode**                                | ( grid-mode "mesh" )
-|    |         | *ivar*: default_grid_mode
-|    |         | *opt*:  grid_mode
-|    |         | *val*:  GRID_MODE_NONE - "none"
-|    |         | *val*:  GRID_MODE_DOTS - "dots"
-|    |         | *val*:  GRID_MODE_MESH - "mesh"
-|    |         | *dflt*: DEFAULT_GRID_MODE = GRID_MODE_MESH
-|    |         | *[gschem_options]*
-47   |         | **dots-grid-dot-size**                       | ( dots-grid-dot-size 1 )
+47   |`[H]`    | **dots-grid-dot-size**                       | ( dots-grid-dot-size 1 )
 |    |         | *ivar*: default_dots_grid_dot_size
 |    |         | *topl*: dots_grid_dot_size
 |    |         | *val*:  [int]
@@ -323,73 +382,50 @@
 |    |         | *val*:  DOTS_GRID_FIXED_MODE    - "fixed"
 |    |         | *dflt*: DOTS_GRID_VARIABLE_MODE
 |    |         | *[gschem_defines]*
-49   |         | **dots-grid-fixed-threshold**                | ( dots-grid-fixed-threshold 10 )
+49   |`[H]`    | **dots-grid-fixed-threshold**                | ( dots-grid-fixed-threshold 10 )
 |    |         | *ivar*: default_dots_grid_fixed_threshold
 |    |         | *topl*: dots_grid_fixed_threshold
 |    |         | *val*:  [int]
 |    |         | *fbck*: 10
 |    |         | *dflt*: 10
-50   |         | **mesh-grid-display-threshold**              | ( mesh-grid-display-threshold 3 )
+50   |`[H]`    | **mesh-grid-display-threshold**              | ( mesh-grid-display-threshold 3 )
 |    |         | *ivar*: default_mesh_grid_display_threshold
 |    |         | *topl*: mesh_grid_display_threshold
 |    |         | *val*:  [int]
 |    |         | *fbck*: 3
 |    |         | *dflt*: 3
-51   |         | **add-attribute-offset**                     | ( add-attribute-offset 50 )
+51   |`[H]`    | **add-attribute-offset**                     | ( add-attribute-offset 50 )
 |    |         | *ivar*: default_add_attribute_offset
 |    |         | *topl*: add_attribute_offset
 |    |         | *val*:  [int]
 |    |         | *fbck*: 50
 |    |         | *dflt*: 50
-52   |         | **mousepan-gain**                            | ( mousepan-gain <u>1</u> )
-|    |         | *ivar*: default_mousepan_gain
-|    |         | *topl*: mousepan_gain
-|    |         | *val*:  [int]
-|    |         | *fbck*: 5
-|    |         | *dflt*: <u>5</u>
-53   |         | **keyboardpan-gain**                         | ( keyboardpan-gain 20 )
-|    |         | *ivar*: default_keyboardpan_gain
-|    |         | *topl*: keyboardpan_gain
-|    |         | *val*:  [int]
-|    |         | *fbck*: 20
-|    |         | *dflt*: 20
-54   |         | **select-slack-pixels**                      | ( select-slack-pixels 10 )
-|    |         | *ivar*: default_select_slack_pixels
-|    |         | *topl*: select_slack_pixels
-|    |         | *val*:  [int]
-|    |         | *fbck*: 4
-|    |         | *dflt*: <u>4</u>
-55   |         | **zoom-gain**                                | ( zoom-gain 20 )
-|    |         | *ivar*: default_zoom_gain
-|    |         | *topl*: zoom_gain
-|    |         | *val*:  [int]
-|    |         | *fbck*: 20
-|    |         | *dflt*: 20
-56   |         | **scrollpan-steps**                          | ( scrollpan-steps 8 )
-|    |         | *ivar*: default_scrollpan_steps
-|    |         | *topl*: scrollpan_steps
-|    |         | *val*:  [int]
-|    |         | *fbck*: 8
-|    |         | *dflt*: 8
-57   |         | **auto-save-interval**                       | ( auto-save-interval 120 )
-|    |         | *ivar*: default_auto_save_interval
-|    |         | *topl*: auto_save_interval
-|    |         | *val*:  [int]
-|    |         | *fbck*: 120
-|    |         | *dflt*: 120
-
-
-
-#### Description (taken from system-gschemrc):
-- <a id="d4"></a>4: **net-direction-mode**: string<br /> Controlls if the net direction mode is used. This mode tries to guess<br /> the best continuation direction of a L-shape net when adding a net.<br />
 
 
 
 
-## 2: liblepton - [system-gschemrc](https://github.com/lepton-eda/lepton-eda/blob/master/schematic/lib/system-gschemrc.scm)
+<!-- TODO:
+1    |         | **gschem-version**                           | -
+2    |         | **display-color-map**                        | -
+3    |         | **display-outline-color-map**                | -
+15   |         | **attribute-name**                           | -
+17   |         | **image-size**                               | -
+37   |         | **add-menu**                                 | -
+-->
+
+
+
+
+## 2: liblepton \<\> [system-gschemrc](https://github.com/lepton-eda/lepton-eda/blob/master/schematic/lib/system-gschemrc.scm)
 
 #### Options:
 `#`  |  notes  | liblepton/src/{g_register,g_rc}.c            | system-gschemrc expr                        | TODO
 -----|---------|----------------------------------------------|---------------------------------------------|------
 1    |         | **bus-ripper-symname**                       | ( bus-ripper-symname "busripper-1.sym" )
+
+
+
+
+#### Description (taken from system-gschemrc):
+- <a id="d4"></a>4: **net-direction-mode**: string<br /> Controlls if the net direction mode is used. This mode tries to guess<br /> the best continuation direction of a L-shape net when adding a net.<br />
 
