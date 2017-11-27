@@ -1,5 +1,9 @@
 ## lepton-schematic: old-style configuration settings in `system-gschemrc`
 
+This document lists current settings for `lepton-schematic`
+defined in `system-gschemrc` file, along with some implementation details.
+It's intended to assist us in migration to new configuration system.
+
 #### Files involved:
 - [system-gschemrc](https://github.com/lepton-eda/lepton-eda/blob/master/schematic/lib/system-gschemrc.scm)
 - lepton-schematic:
@@ -358,7 +362,7 @@
 |           |         | *val*:  NET_BUS_RIPPER  - "net"
 |           |         | *dflt*: COMP_BUS_RIPPER
 |           |         | *[gschem_defines]*
-[46](#d45)  |         | **bus-ripper-rotation**                      | ( bus-ripper-rotation "non-symmetric" )
+[46](#d46)  |         | **bus-ripper-rotation**                      | ( bus-ripper-rotation "non-symmetric" )
 |           |         | *ivar*: default_bus_ripper_rotation
 |           |         | *topl*: bus_ripper_rotation
 |           |         | *val*:  SYMMETRIC     - "symmetric"
@@ -408,17 +412,12 @@
 
 
 
-#### Description (taken from `system-gschemrc`):
+#### Description (copy/paste from `system-gschemrc`):
 
-- <a id="d1"></a>1, 44: **bus-ripper-symname**: Bus ripper controls<br />
-The following keywords control the auto bus ripper addition code<br />
-  - bus-ripper-size:    Sets the size of the auto bus rippers.
-  - bus-ripper-type:    Sets the bus ripper type either a "component" or plain "net"
-  - bus-ripper-symname: If above is set to component, specify the symbol name.
-                          The symbol must exist in a component library
-  - bus-ripper-rotation: Either "symmetric" or "non-symmetric".  This deals
-                           with how the bus ripper symbol is rotated when it
-                           is auto added to a schematic.
+- <a id="d1"></a>1: **bus-ripper-symname**: Bus ripper controls<br />
+If above [45: bus-ripper-type - dmn] is set to component, specify the symbol name.<br />
+The symbol must exist in a component library<br />
+
 
 - <a id="d2"></a>2: **logging-destination**: string<br />
 Specifies where log message go during run time.<br />
@@ -683,38 +682,18 @@ Controls if the toolbars are visible or not.<br />
 Controls if the handleboxes (which contain the menu and toolbar) are visible or not.<br />
 
 
-- <a id="d1"></a>44: **bus-ripper-size**: Bus ripper controls<br />
-The following keywords control the auto bus ripper addition code<br />
-  - bus-ripper-size:     Sets the size of the auto bus rippers.
-  - bus-ripper-type:     Sets the bus ripper type either a "component" or plain "net"
-  - bus-ripper-symname:  If above is set to component, specify the symbol name.
-                         The symbol must exist in a component library
-  - bus-ripper-rotation: Either "symmetric" or "non-symmetric".  This deals
-                         with how the bus ripper symbol is rotated when it
-                         is auto added to a schematic.
+- <a id="d44"></a>44: **bus-ripper-size**: Bus ripper controls<br />
+Sets the size of the auto bus rippers.<br />
 
 
-
-
-<!-- TODO: -->
 - <a id="d45"></a>45: **bus-ripper-type**: Bus ripper controls<br />
-The following keywords control the auto bus ripper addition code<br />
-  - bus-ripper-size:     Sets the size of the auto bus rippers.
-  - bus-ripper-type:     Sets the bus ripper type either a "component" or plain "net"
-  - bus-ripper-symname:  If above is set to component, specify the symbol name.
-                         The symbol must exist in a component library
-  - bus-ripper-rotation: Either "symmetric" or "non-symmetric".  This deals
-                         with how the bus ripper symbol is rotated when it
-                         is auto added to a schematic.
+Sets the bus ripper type either a "component" or plain "net"<br />
 
 
-- <a id="d46"></a>46: **bus-ripper-rotation**: string<br />
-Controls if the handleboxes (which contain the menu and toolbar) are visible or not.<br />
-
-
-
-
-
+- <a id="d46"></a>46: **bus-ripper-rotation**: Bus ripper controls<br />
+Either "symmetric" or "non-symmetric".  This deals<br />
+with how the bus ripper symbol is rotated when it<br />
+is auto added to a schematic.<br />
 
 
 - <a id="d47"></a>47: **force-boundingbox**: string<br />
@@ -760,8 +739,7 @@ conditions occur:
   1. Add/Attribute... has been invoked via the hotkey
   2. It is the "netname" attribute being added
   3. It is being attached to a horizontal or vertical net segment
-  4. The initial mouse position is at or near the actual net (with one
-    grid unit).
+  4. The initial mouse position is at or near the actual net (with one grid unit).
 If these four conditions are not met, then this offset is not added.<br />
 <br />
 <br />
@@ -779,7 +757,7 @@ If these four conditions are not met, then this offset is not added.<br />
 -->
 
 #### TODO:
-- 'Bus ripper controls' options
+
 - `_GschemOptions::snap_mode` (`SNAP_STATE` enum)
 <br />
 <br />
