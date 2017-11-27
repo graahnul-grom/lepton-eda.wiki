@@ -327,81 +327,81 @@
 |           |         | *val*:  TRUE  - "enabled"
 |           |         | *val*:  FALSE - "disabled"
 |           |         | *dflt*: TRUE
-41   |         | **warp-cursor**                              | ( warp-cursor "enabled" )
-|    |         | *ivar*: default_warp_cursor
-|    |         | *topl*: warp_cursor
-|    |         | *val*:  TRUE  - "enabled"
-|    |         | *val*:  FALSE - "disabled"
-|    |         | *dflt*: TRUE
-42   |         | **toolbars**                                 | ( toolbars "enabled" )
-|    |         | *ivar*: default_toolbars
-|    |         | *topl*: toolbars
-|    |         | *val*:  TRUE  - "enabled"
-|    |         | *val*:  FALSE - "disabled"
-|    |         | *dflt*: TRUE
-43   |         | **handleboxes**                              | ( handleboxes "enabled" )
-|    |         | *ivar*: default_handleboxes
-|    |         | *topl*: handleboxes
-|    |         | *val*:  TRUE  - "enabled"
-|    |         | *val*:  FALSE - "disabled"
-|    |         | *dflt*: TRUE
-44   |`[H]`    | **bus-ripper-size**                          | ( bus-ripper-size 200 )
-|    |         | *ivar*: default_bus_ripper_size
-|    |         | *topl*: bus_ripper_size
-|    |         | *val*:  [int]
-|    |         | *fbck*: 200
-|    |         | *dflt*: 200
-45   |         | **bus-ripper-type**                          | ( bus-ripper-type "component" )
-|    |         | *ivar*: default_bus_ripper_type
-|    |         | *topl*: bus_ripper_type
-|    |         | *val*:  COMP_BUS_RIPPER - "component"
-|    |         | *val*:  NET_BUS_RIPPER  - "net"
-|    |         | *dflt*: COMP_BUS_RIPPER
-|    |         | *[gschem_defines]*
-46   |         | **bus-ripper-rotation**                      | ( bus-ripper-rotation "non-symmetric" )
-|    |         | *ivar*: default_bus_ripper_rotation
-|    |         | *topl*: bus_ripper_rotation
-|    |         | *val*:  SYMMETRIC     - "symmetric"
-|    |         | *val*:  NON_SYMMETRIC - "non-symmetric"
-|    |         | *dflt*: NON_SYMMETRIC
-|    |         | *[gschem_defines]*
-47   |         | **force-boundingbox**                        | ( force-boundingbox "disabled" )
-|    |         | *ivar*: default_force_boundingbox
-|    |         | *topl*: force_boundingbox
-|    |         | *val*:  TRUE  - "enabled"
-|    |         | *val*:  FALSE - "disabled"
-|    |         | *dflt*: FALSE
-48   |`[H]`    | **dots-grid-dot-size**                       | ( dots-grid-dot-size 1 )
-|    |         | *ivar*: default_dots_grid_dot_size
-|    |         | *topl*: dots_grid_dot_size
-|    |         | *val*:  [int]
-|    |         | *fbck*: 1
-|    |         | *dflt*: 1
-49   |         | **dots-grid-mode**                           | ( dots-grid-mode "variable" )
-|    |         | *ivar*: default_dots_grid_mode
-|    |         | *topl*: dots_grid_mode
-|    |         | *val*:  DOTS_GRID_VARIABLE_MODE - "variable"
-|    |         | *val*:  DOTS_GRID_FIXED_MODE    - "fixed"
-|    |         | *dflt*: DOTS_GRID_VARIABLE_MODE
-|    |         | *[gschem_defines]*
-50   |`[H]`    | **dots-grid-fixed-threshold**                | ( dots-grid-fixed-threshold 10 )
-|    |         | *ivar*: default_dots_grid_fixed_threshold
-|    |         | *topl*: dots_grid_fixed_threshold
-|    |         | *val*:  [int]
-|    |         | *fbck*: 10
-|    |         | *dflt*: 10
-51   |`[H]`    | **mesh-grid-display-threshold**              | ( mesh-grid-display-threshold 3 )
-|    |         | *ivar*: default_mesh_grid_display_threshold
-|    |         | *topl*: mesh_grid_display_threshold
-|    |         | *val*:  [int]
-|    |         | *fbck*: 3
-|    |         | *dflt*: 3
-52   |`[H]`    | **add-attribute-offset**                     | ( add-attribute-offset 50 )
-|    |         | *ivar*: default_add_attribute_offset
-|    |         | *topl*: add_attribute_offset
-|    |         | *val*:  [int]
-|    |         | *fbck*: 50
-|    |         | *dflt*: 50
+[41](#d41)  |         | **warp-cursor**                              | ( warp-cursor "enabled" )
+|           |         | *ivar*: default_warp_cursor
+|           |         | *topl*: warp_cursor
+|           |         | *val*:  TRUE  - "enabled"
+|           |         | *val*:  FALSE - "disabled"
+|           |         | *dflt*: TRUE
+[42](#d42)  |         | **toolbars**                                 | ( toolbars "enabled" )
+|           |         | *ivar*: default_toolbars
+|           |         | *topl*: toolbars
+|           |         | *val*:  TRUE  - "enabled"
+|           |         | *val*:  FALSE - "disabled"
+|           |         | *dflt*: TRUE
+[43](#d43)  |         | **handleboxes**                              | ( handleboxes "enabled" )
+|           |         | *ivar*: default_handleboxes
+|           |         | *topl*: handleboxes
+|           |         | *val*:  TRUE  - "enabled"
+|           |         | *val*:  FALSE - "disabled"
+|           |         | *dflt*: TRUE
+[44](#d44)  |`[H]`    | **bus-ripper-size**                          | ( bus-ripper-size 200 )
+|           |         | *ivar*: default_bus_ripper_size
+|           |         | *topl*: bus_ripper_size
+|           |         | *val*:  [int]
+|           |         | *fbck*: 200
+|           |         | *dflt*: 200
+[45](#d45)  |         | **bus-ripper-type**                          | ( bus-ripper-type "component" )
+|           |         | *ivar*: default_bus_ripper_type
+|           |         | *topl*: bus_ripper_type
+|           |         | *val*:  COMP_BUS_RIPPER - "component"
+|           |         | *val*:  NET_BUS_RIPPER  - "net"
+|           |         | *dflt*: COMP_BUS_RIPPER
+|           |         | *[gschem_defines]*
+[46](#d45)  |         | **bus-ripper-rotation**                      | ( bus-ripper-rotation "non-symmetric" )
+|           |         | *ivar*: default_bus_ripper_rotation
+|           |         | *topl*: bus_ripper_rotation
+|           |         | *val*:  SYMMETRIC     - "symmetric"
+|           |         | *val*:  NON_SYMMETRIC - "non-symmetric"
+|           |         | *dflt*: NON_SYMMETRIC
+|           |         | *[gschem_defines]*
+[47](#d47)  |         | **force-boundingbox**                        | ( force-boundingbox "disabled" )
+|           |         | *ivar*: default_force_boundingbox
+|           |         | *topl*: force_boundingbox
+|           |         | *val*:  TRUE  - "enabled"
+|           |         | *val*:  FALSE - "disabled"
+|           |         | *dflt*: FALSE
+[48](#d48)  |`[H]`    | **dots-grid-dot-size**                       | ( dots-grid-dot-size 1 )
+|           |         | *ivar*: default_dots_grid_dot_size
+|           |         | *topl*: dots_grid_dot_size
+|           |         | *val*:  [int]
+|           |         | *fbck*: 1
+|           |         | *dflt*: 1
+[49](#d49)  |         | **dots-grid-mode**                           | ( dots-grid-mode "variable" )
+|           |         | *ivar*: default_dots_grid_mode
+|           |         | *topl*: dots_grid_mode
+|           |         | *val*:  DOTS_GRID_VARIABLE_MODE - "variable"
+|           |         | *val*:  DOTS_GRID_FIXED_MODE    - "fixed"
+|           |         | *dflt*: DOTS_GRID_VARIABLE_MODE
+|           |         | *[gschem_defines]*
+[50](#d50)  |`[H]`    | **dots-grid-fixed-threshold**                | ( dots-grid-fixed-threshold 10 )
+|           |         | *ivar*: default_dots_grid_fixed_threshold
+|           |         | *topl*: dots_grid_fixed_threshold
+|           |         | *val*:  [int]
+|           |         | *fbck*: 10
+|           |         | *dflt*: 10
+[51](#d51)  |`[H]`    | **mesh-grid-display-threshold**              | ( mesh-grid-display-threshold 3 )
+|           |         | *ivar*: default_mesh_grid_display_threshold
+|           |         | *topl*: mesh_grid_display_threshold
+|           |         | *val*:  [int]
+|           |         | *fbck*: 3
+|           |         | *dflt*: 3
+[52](#d52)  |`[H]`    | **add-attribute-offset**                     | ( add-attribute-offset 50 )
+|           |         | *ivar*: default_add_attribute_offset
+|           |         | *topl*: add_attribute_offset
+|           |         | *val*:  [int]
+|           |         | *fbck*: 50
+|           |         | *dflt*: 50
 <br />
 <br />
 
@@ -410,7 +410,7 @@
 
 #### Description (taken from `system-gschemrc`):
 
-- <a id="d1"></a>1: **bus-ripper-symname**: Bus ripper controls<br />
+- <a id="d1"></a>1, 44: **bus-ripper-symname**: Bus ripper controls<br />
 The following keywords control the auto bus ripper addition code<br />
   - bus-ripper-size:    Sets the size of the auto bus rippers.
   - bus-ripper-type:    Sets the bus ripper type either a "component" or plain "net"
@@ -669,14 +669,100 @@ viewport before a command is executed.<br />
 - <a id="d40"></a>40: **draw-grips**: string<br />
 Controls if the editing grips are drawn when selecting objects<br />
 
-- <a id="d41"></a>41: **draw-grips**: string<br />
-Controls if the editing grips are drawn when selecting objects<br />
+
+- <a id="d41"></a>41: **warp-cursor**: string<br />
+Controls if the cursor is warped (or moved) when you zoom in and out.<br />
+Some people find this forced cursor movement annoying.<br />
+
+
+- <a id="d42"></a>42: **toolbars**: string<br />
+Controls if the toolbars are visible or not.<br />
+
+
+- <a id="d43"></a>43: **handleboxes**: string<br />
+Controls if the handleboxes (which contain the menu and toolbar) are visible or not.<br />
+
+
+- <a id="d1"></a>44: **bus-ripper-size**: Bus ripper controls<br />
+The following keywords control the auto bus ripper addition code<br />
+  - bus-ripper-size:     Sets the size of the auto bus rippers.
+  - bus-ripper-type:     Sets the bus ripper type either a "component" or plain "net"
+  - bus-ripper-symname:  If above is set to component, specify the symbol name.
+                         The symbol must exist in a component library
+  - bus-ripper-rotation: Either "symmetric" or "non-symmetric".  This deals
+                         with how the bus ripper symbol is rotated when it
+                         is auto added to a schematic.
+
+
+
+
+<!-- TODO: -->
+- <a id="d45"></a>45: **bus-ripper-type**: Bus ripper controls<br />
+The following keywords control the auto bus ripper addition code<br />
+  - bus-ripper-size:     Sets the size of the auto bus rippers.
+  - bus-ripper-type:     Sets the bus ripper type either a "component" or plain "net"
+  - bus-ripper-symname:  If above is set to component, specify the symbol name.
+                         The symbol must exist in a component library
+  - bus-ripper-rotation: Either "symmetric" or "non-symmetric".  This deals
+                         with how the bus ripper symbol is rotated when it
+                         is auto added to a schematic.
+
+
+- <a id="d46"></a>46: **bus-ripper-rotation**: string<br />
+Controls if the handleboxes (which contain the menu and toolbar) are visible or not.<br />
 
 
 
 
 
 
+
+- <a id="d47"></a>47: **force-boundingbox**: string<br />
+Controls if the entire bounding box of a symbol is used when figuring out<br />
+whichend of the pin is considered the active port.  Enable this when<br />
+gschem is guessing incorrectly.<br />
+
+
+- <a id="d48"></a>48: **dots-grid-dot-size**: Dots grid dot size<br />
+The dots-grid-dot-size keyword controls the size of the grid dots in the<br />
+dots grid display. The units are in pixels. The default (min) value of 1<br />
+is the best performing as the grid dot size is rendered as a single pixel.<br />
+Values of 2 and 3 are good values to try if the default grid dot size is<br />
+too small for your tastes. Anything larger than 3 is probably too large.<br />
+
+
+- <a id="d49"></a>49: **dots-grid-mode**: Dots grid mode<br />
+The dots-grid-mode keyword controls the mode of the dotted grid, either<br />
+variable or fixed. In the variable mode, the grid spacing changes<br />
+depending on the zoom factor. In the fixed mode, the grid always<br />
+represents the same number of units as the snap-spacing. You can<br />
+control the density of the grid using the dots-grid-fixed-threshold.<br />
+
+
+- <a id="d50"></a>50: **dots-grid-fixed-threshold**: Dots grid fixed threshold<br />
+The dots-grid-fixed-threshold specifies the minimum number of pixels<br />
+grid-spacing for the grid to be displayed. Using this parameter you can<br />
+control thedensity of the displayed grid (smaller numbers will cause the<br />
+grid to be drawn denser). This mode is only used when grid-mode is fixed.<br />
+
+
+- <a id="d51"></a>51: **mesh-grid-display-threshold**: Mesh grid display threshold<br />
+The mesh-grid-display-threshold specifies the minimum line pitch for a the<br />
+grid to be displayed. Using this parameter you can control maximum density<br />
+of the displayed before the minor, then major grid-lines are switched off.<br />
+
+
+- <a id="d52"></a>52: **add-attribute-offset**: integer<br />
+This has not been implemented/debugged yet.<br />
+Controls a offset which is added to the location of text items that are<br />
+added to an object as an attribute.  This offset is added when the following<br />
+conditions occur:
+  1. Add/Attribute... has been invoked via the hotkey
+  2. It is the "netname" attribute being added
+  3. It is being attached to a horizontal or vertical net segment
+  4. The initial mouse position is at or near the actual net (with one
+    grid unit).
+If these four conditions are not met, then this offset is not added.<br />
 <br />
 <br />
 
@@ -693,6 +779,7 @@ Controls if the editing grips are drawn when selecting objects<br />
 -->
 
 #### TODO:
+- 'Bus ripper controls' options
 - `_GschemOptions::snap_mode` (`SNAP_STATE` enum)
 <br />
 <br />
