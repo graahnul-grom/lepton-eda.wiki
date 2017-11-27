@@ -39,74 +39,74 @@
 
 
 #### A: The only option from `system-gschemrc` implemented in `liblepton`:
-`#`  |  notes  | liblepton/src/{g_register,g_rc}.c            | system-gschemrc expr                        | TODO
------|---------|----------------------------------------------|---------------------------------------------|------
+`#`         |  notes  | liblepton/src/{g_register,g_rc}.c            | system-gschemrc expr                        | TODO
+------------|---------|----------------------------------------------|---------------------------------------------|------
 [1](#d1)    |         | **bus-ripper-symname**                       | ( bus-ripper-symname "busripper-1.sym" )
 <br />
 <br />
 
 
 #### B: Global variables defined in `schematic/src/globals.c`:
-`#`  |  notes  | g_register.c, g_rc.c                         | system-gschemrc expr                        | TODO
------|---------|----------------------------------------------|---------------------------------------------|------
+`#`         |  notes  | g_register.c, g_rc.c                         | system-gschemrc expr                        | TODO
+------------|---------|----------------------------------------------|---------------------------------------------|------
 [2](#d2)    |         | **logging-destination**                      | ( logging-destination "log_window" )
-|    |         | *ivar*: default_logging_dest
-|    |         | *glob*: logging_dest
-|    |         | *val*:  LOG_WINDOW         - "log_window"
-|    |         | *val*:  STDOUT_TTY         - "tty"
-|    |         | *val*:  BOTH_LOGWIN_STDOUT - "both"
-|    |         | *dflt*: LOG_WINDOW
-|    |         | *[defines]*
+|           |         | *ivar*: default_logging_dest
+|           |         | *glob*: logging_dest
+|           |         | *val*:  LOG_WINDOW         - "log_window"
+|           |         | *val*:  STDOUT_TTY         - "tty"
+|           |         | *val*:  BOTH_LOGWIN_STDOUT - "both"
+|           |         | *dflt*: LOG_WINDOW
+|           |         | *[defines]*
 <br />
 <br />
 
 
 #### C: Global variables defined in `schematic/src/i_vars.c`:
-`#`  |  notes  | g_register.c, g_rc.c                         | system-gschemrc expr                        | TODO
------|---------|----------------------------------------------|---------------------------------------------|------
+`#`         |  notes  | g_register.c, g_rc.c                         | system-gschemrc expr                        | TODO
+------------|---------|----------------------------------------------|---------------------------------------------|------
 [3](#d3)    |`[H]`    | **window-size**                              | ( window-size <u>900</u> <u>650</u> )
-|    |         | *ivar_1*: default_width
-|    |         | *ivar_2*: default_height
-|    |         | *val_1*:  [int]
-|    |         | *val_2*:  [int]
-|    |         | *dflt_1*: <u>800</u>
-|    |         | *dflt_2*: <u>600</u>
+|           |         | *ivar_1*: default_width
+|           |         | *ivar_2*: default_height
+|           |         | *val_1*:  [int]
+|           |         | *val_2*:  [int]
+|           |         | *dflt_1*: <u>800</u>
+|           |         | *dflt_2*: <u>600</u>
 [4](#d4)    |`[H]`    | **mousepan-gain**                            | ( mousepan-gain <u>1</u> )
-|    |         | *ivar*: default_mousepan_gain
-|    |         | *topl*: mousepan_gain
-|    |         | *val*:  [int]
-|    |         | *fbck*: 5
-|    |         | *dflt*: <u>5</u>
-5    |`[H]`    | **keyboardpan-gain**                         | ( keyboardpan-gain 20 )
-|    |         | *ivar*: default_keyboardpan_gain
-|    |         | *topl*: keyboardpan_gain
-|    |         | *val*:  [int]
-|    |         | *fbck*: 20
-|    |         | *dflt*: 20
-6    |`[H]`    | **select-slack-pixels**                      | ( select-slack-pixels <u>10</u> )
-|    |         | *ivar*: default_select_slack_pixels
-|    |         | *topl*: select_slack_pixels
-|    |         | *val*:  [int]
-|    |         | *fbck*: 4
-|    |         | *dflt*: <u>4</u>
-7   |`[H]`    | **zoom-gain**                                | ( zoom-gain 20 )
-|    |         | *ivar*: default_zoom_gain
-|    |         | *topl*: zoom_gain
-|    |         | *val*:  [int]
-|    |         | *fbck*: 20
-|    |         | *dflt*: 20
-8    |`[H]`    | **scrollpan-steps**                          | ( scrollpan-steps 8 )
-|    |         | *ivar*: default_scrollpan_steps
-|    |         | *topl*: scrollpan_steps
-|    |         | *val*:  [int]
-|    |         | *fbck*: 8
-|    |         | *dflt*: 8
-9    |`[H]`    | **auto-save-interval**                       | ( auto-save-interval 120 )
-|    |         | *ivar*: default_auto_save_interval
-|    |         | *topl*: auto_save_interval
-|    |         | *val*:  [int]
-|    |         | *fbck*: 120
-|    |         | *dflt*: 120
+|           |         | *ivar*: default_mousepan_gain
+|           |         | *topl*: mousepan_gain
+|           |         | *val*:  [int]
+|           |         | *fbck*: 5
+|           |         | *dflt*: <u>5</u>
+[5](#d5)    |`[H]`    | **keyboardpan-gain**                         | ( keyboardpan-gain 20 )
+|           |         | *ivar*: default_keyboardpan_gain
+|           |         | *topl*: keyboardpan_gain
+|           |         | *val*:  [int]
+|           |         | *fbck*: 20
+|           |         | *dflt*: 20
+[6](#d6)    |`[H]`    | **select-slack-pixels**                      | ( select-slack-pixels <u>10</u> )
+|           |         | *ivar*: default_select_slack_pixels
+|           |         | *topl*: select_slack_pixels
+|           |         | *val*:  [int]
+|           |         | *fbck*: 4
+|           |         | *dflt*: <u>4</u>
+[7](#d7)    |`[H]`    | **zoom-gain**                                | ( zoom-gain 20 )
+|           |         | *ivar*: default_zoom_gain
+|           |         | *topl*: zoom_gain
+|           |         | *val*:  [int]
+|           |         | *fbck*: 20
+|           |         | *dflt*: 20
+[8](#d8)    |`[H]`    | **scrollpan-steps**                          | ( scrollpan-steps 8 )
+|           |         | *ivar*: default_scrollpan_steps
+|           |         | *topl*: scrollpan_steps
+|           |         | *val*:  [int]
+|           |         | *fbck*: 8
+|           |         | *dflt*: 8
+[9](#d9)    |`[H]`    | **auto-save-interval**                       | ( auto-save-interval 120 )
+|           |         | *ivar*: default_auto_save_interval
+|           |         | *topl*: auto_save_interval
+|           |         | *val*:  [int]
+|           |         | *fbck*: 120
+|           |         | *dflt*: 120
 <br />
 <br />
 
@@ -442,6 +442,40 @@ These numbers are NOT the true size of the window, but of the drawing area.<br /
 Controls how much the display pans when using mousepan.  A larger value<br />
 provides greater pan distance when moving the mouse, while a smaller value<br />
 provides a smoother, but smaller pan distance when moving the mouse.<br />
+
+
+- <a id="d5"></a>5: **keyboardpan-gain**: integer<br />
+Controls how much the display pans when using the keyboard cursor keys.<br />
+A larger value provides greater pan distance when pressing the cursor<br />
+keys, while a smaller value provides a smoother, but smaller pan<br />
+distance when moving the cursor keys.<br />
+
+
+- <a id="d6"></a>6: **select-slack-pixels**: integer<br />
+Controls how many pixels around an object can still be clicked as part of that object.<br />
+A larger value gives greater ease in selecting small, or narrow objects.<br />
+
+
+- <a id="d7"></a>7: **zoom-gain**: integer<br />
+Controls the percentage size increase when zooming into the page.<br />
+Un-zooming uses the inverse factor such that a zoom in / zoom out<br />
+pair will return the schematic to the same size.<br />
+ E.g:<br />
+   20% increment => x 1.2 original size when zooming in<br />
+                 => x 1 / 1.2 x original size when zooming out<br />
+
+
+- <a id="d8"></a>8: **scrollpan-steps**: integer<br />
+Controls the number of scroll pan events required to traverse the viewed<br />
+schematic area. Larger numbers mean more scroll steps are required to<br />
+pan across the viewed area and giving finer control over positioning.<br />
+
+
+- <a id="d9"></a>9: **auto-save-interval**<br />
+Controls if a backup copy is made every "interval" seconds.<br />
+Note that the backup copy is made when you make some change to the schematic,<br />
+and there were more than "interval" seconds from the last autosave.<br />
+Autosaving will not be allowed if setting it to zero.<br />
 
 
 - <a id="d14"></a>14: **net-direction-mode**: string<br />
