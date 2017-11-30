@@ -43,369 +43,369 @@ It's intended to assist us in migration to new configuration system.
 
 
 #### A: The only option from `system-gschemrc` implemented in `liblepton`:
-`#`         |  notes          | liblepton/src/{g_register,g_rc}.c            | system-gschemrc expr                        | TODO
-------------|-----------------|----------------------------------------------|---------------------------------------------|------
-[1](#d1)    |                 | **bus-ripper-symname**                       | ( bus-ripper-symname "busripper-1.sym" )
+`#`         |  notes          | liblepton/src/{g_register,g_rc}.c            | system-gschemrc expr                        | TODO                |
+------------|-----------------|----------------------------------------------|---------------------------------------------|---------------------|------------------
+[1](#d1)    |                 | **bus-ripper-symname**                       | ( bus-ripper-symname "busripper-1.sym" )    |                     |
 <br />
 <br />
 
 
 #### B: Global variables defined in `schematic/src/globals.c`:
-`#`         |  notes          | g_register.c, g_rc.c                         | system-gschemrc expr                        | TODO
-------------|-----------------|----------------------------------------------|---------------------------------------------|------
-[2](#d2)    |                 | **logging-destination**                      | ( logging-destination "log_window" )
-|           |                 | *ivar*: default_logging_dest
-|           |                 | *glob*: logging_dest
-|           |                 | *val*:  LOG_WINDOW         - "log_window"
-|           |                 | *val*:  STDOUT_TTY         - "tty"
-|           |                 | *val*:  BOTH_LOGWIN_STDOUT - "both"
-|           |                 | *dflt*: LOG_WINDOW
-|           |                 | *[defines]*
+`#`         |  notes          | g_register.c, g_rc.c                         | system-gschemrc expr                        | new cfg: group name | new cfg: key name
+------------|-----------------|----------------------------------------------|---------------------------------------------|---------------------|------------------
+[2](#d2)    |                 | **logging-destination**                      | ( logging-destination "log_window" )        |                     |
+|           |                 | *ivar*: default_logging_dest                 |                                             |                     |
+|           |                 | *glob*: logging_dest                         |                                             |                     |
+|           |                 | *val*:  LOG_WINDOW         - "log_window"    |                                             |                     |
+|           |                 | *val*:  STDOUT_TTY         - "tty"           |                                             |                     |
+|           |                 | *val*:  BOTH_LOGWIN_STDOUT - "both"          |                                             |                     |
+|           |                 | *dflt*: LOG_WINDOW                           |                                             |                     |
+|           |                 | *[defines]*                                  |                                             |                     |
 <br />
 <br />
 
 
 #### C: Global variables defined in `schematic/src/i_vars.c`:
-`#`         |  notes          | g_register.c, g_rc.c                         | system-gschemrc expr                        | TODO
-------------|-----------------|----------------------------------------------|---------------------------------------------|------
-[3](#d3)    |`[H]`            | **window-size**                              | ( window-size <u>900</u> <u>650</u> )
-|           |                 | *ivar_1*: default_width
-|           |                 | *ivar_2*: default_height
-|           |                 | *val_1*:  [int]
-|           |                 | *val_2*:  [int]
-|           |                 | *dflt_1*: <u>800</u>
-|           |                 | *dflt_2*: <u>600</u>
-[4](#d4)    |`[H]`            | **mousepan-gain**                            | ( mousepan-gain <u>1</u> )
-|           |                 | *ivar*: default_mousepan_gain
-|           |                 | *topl*: mousepan_gain
-|           |                 | *val*:  [int]
-|           |                 | *fbck*: 5
-|           |                 | *dflt*: <u>5</u>
-[5](#d5)    |`[H]`            | **keyboardpan-gain**                         | ( keyboardpan-gain 20 )
-|           |                 | *ivar*: default_keyboardpan_gain
-|           |                 | *topl*: keyboardpan_gain
-|           |                 | *val*:  [int]
-|           |                 | *fbck*: 20
-|           |                 | *dflt*: 20
-[6](#d6)    |`[H]`            | **select-slack-pixels**                      | ( select-slack-pixels <u>10</u> )
-|           |                 | *ivar*: default_select_slack_pixels
-|           |                 | *topl*: select_slack_pixels
-|           |                 | *val*:  [int]
-|           |                 | *fbck*: 4
-|           |                 | *dflt*: <u>4</u>
-[7](#d7)    |`[H]`            | **zoom-gain**                                | ( zoom-gain 20 )
-|           |                 | *ivar*: default_zoom_gain
-|           |                 | *topl*: zoom_gain
-|           |                 | *val*:  [int]
-|           |                 | *fbck*: 20
-|           |                 | *dflt*: 20
-[8](#d8)    |`[H]`            | **scrollpan-steps**                          | ( scrollpan-steps 8 )
-|           |                 | *ivar*: default_scrollpan_steps
-|           |                 | *topl*: scrollpan_steps
-|           |                 | *val*:  [int]
-|           |                 | *fbck*: 8
-|           |                 | *dflt*: 8
-[9](#d9)    |`[H]`            | **auto-save-interval**                       | ( auto-save-interval 120 )
-|           |                 | *ivar*: default_auto_save_interval
-|           |                 | *topl*: auto_save_interval
-|           |                 | *val*:  [int]
-|           |                 | *fbck*: 120
-|           |                 | *dflt*: 120
+`#`         |  notes          | g_register.c, g_rc.c                         | system-gschemrc expr                        | new cfg: group name | new cfg: key name
+------------|-----------------|----------------------------------------------|---------------------------------------------|---------------------|------------------
+[3](#d3)    |`[H]`            | **window-size**                              | ( window-size <u>900</u> <u>650</u> )       |                     |
+|           |                 | *ivar_1*: default_width                      |                                             |                     |
+|           |                 | *ivar_2*: default_height                     |                                             |                     |
+|           |                 | *val_1*:  [int]                              |                                             |                     |
+|           |                 | *val_2*:  [int]                              |                                             |                     |
+|           |                 | *dflt_1*: <u>800</u>                         |                                             |                     |
+|           |                 | *dflt_2*: <u>600</u>                         |                                             |                     |
+[4](#d4)    |`[H]`            | **mousepan-gain**                            | ( mousepan-gain <u>1</u> )                  |                     |
+|           |                 | *ivar*: default_mousepan_gain                |                                             |                     |
+|           |                 | *topl*: mousepan_gain                        |                                             |                     |
+|           |                 | *val*:  [int]                                |                                             |                     |
+|           |                 | *fbck*: 5                                    |                                             |                     |
+|           |                 | *dflt*: <u>5</u>                             |                                             |                     |
+[5](#d5)    |`[H]`            | **keyboardpan-gain**                         | ( keyboardpan-gain 20 )                     |                     |
+|           |                 | *ivar*: default_keyboardpan_gain             |                                             |                     |
+|           |                 | *topl*: keyboardpan_gain                     |                                             |                     |
+|           |                 | *val*:  [int]                                |                                             |                     |
+|           |                 | *fbck*: 20                                   |                                             |                     |
+|           |                 | *dflt*: 20                                   |                                             |                     |
+[6](#d6)    |`[H]`            | **select-slack-pixels**                      | ( select-slack-pixels <u>10</u> )           |                     |
+|           |                 | *ivar*: default_select_slack_pixels          |                                             |                     |
+|           |                 | *topl*: select_slack_pixels                  |                                             |                     |
+|           |                 | *val*:  [int]                                |                                             |                     |
+|           |                 | *fbck*: 4                                    |                                             |                     |
+|           |                 | *dflt*: <u>4</u>                             |                                             |                     |
+[7](#d7)    |`[H]`            | **zoom-gain**                                | ( zoom-gain 20 )                            |                     |
+|           |                 | *ivar*: default_zoom_gain                    |                                             |                     |
+|           |                 | *topl*: zoom_gain                            |                                             |                     |
+|           |                 | *val*:  [int]                                |                                             |                     |
+|           |                 | *fbck*: 20                                   |                                             |                     |
+|           |                 | *dflt*: 20                                   |                                             |                     |
+[8](#d8)    |`[H]`            | **scrollpan-steps**                          | ( scrollpan-steps 8 )                       |                     |
+|           |                 | *ivar*: default_scrollpan_steps              |                                             |                     |
+|           |                 | *topl*: scrollpan_steps                      |                                             |                     |
+|           |                 | *val*:  [int]                                |                                             |                     |
+|           |                 | *fbck*: 8                                    |                                             |                     |
+|           |                 | *dflt*: 8                                    |                                             |                     |
+[9](#d9)    |`[H]`            | **auto-save-interval**                       | ( auto-save-interval 120 )                  |                     |
+|           |                 | *ivar*: default_auto_save_interval           |                                             |                     |
+|           |                 | *topl*: auto_save_interval                   |                                             |                     |
+|           |                 | *val*:  [int]                                |                                             |                     |
+|           |                 | *fbck*: 120                                  |                                             |                     |
+|           |                 | *dflt*: 120                                  |                                             |                     |
 <br />
 <br />
 
 
 #### D: Members of `struct _GschemOptions` (`schematic/include/gschem_options.h`):
-`#`         |  notes          | g_register.c, g_rc.c                         | system-gschemrc expr                        | TODO
-------------|-----------------|----------------------------------------------|---------------------------------------------|------
-[10](#d10)  |                 | **snap-size**                                | ( snap-size 100 )
-|           |                 | *ivar*: default_snap_size
-|           |                 | *opt*:  snap_size
-|           |                 | *val*:  [int]
-|           |                 | *val*:  MINIMUM_SNAP_SIZE = 1
-|           |                 | *val*:  MAXIMUM_SNAP_SIZE = 102400
-|           |`[H]`            | *fbck*: 100
-|           |                 | *dflt*: DEFAULT_SNAP_SIZE = 100
-|           |                 | *[gschem_options]*
-[11](#d11)  |                 | **netconn-rubberband**                       | ( netconn-rubberband <u>"enabled"</u> )
-|           |                 | *ivar*: default_netconn_rubberband
-|           |                 | *opt*:  net_rubber_band_mode
-|           |                 | *val*:  TRUE  - "enabled"
-|           |                 | *val*:  FALSE - "disabled"
-|           |                 | *dflt*: <u>DEFAULT_NET_RUBBER_BAND_MODE = FALSE</u>
-|           |                 | *[gschem_options]*
-[12](#d12)  |                 | **magnetic-net-mode**                        | ( magnetic-net-mode "enabled" )
-|           |                 | *ivar*: default_magnetic_net_mode
-|           |                 | *opt*:  magnetic_net_mode
-|           |                 | *val*:  TRUE  - "enabled"
-|           |                 | *val*:  FALSE - "disabled"
-|           |                 | *dflt*: DEFAULT_MAGNETIC_NET_MODE = TRUE
-|           |                 | *[gschem_options]*
-[13](#d13)  |                 | **grid-mode**                                | ( grid-mode "mesh" )
-|           |                 | *ivar*: default_grid_mode
-|           |                 | *opt*:  grid_mode
-|           |                 | *val*:  GRID_MODE_NONE - "none"
-|           |                 | *val*:  GRID_MODE_DOTS - "dots"
-|           |                 | *val*:  GRID_MODE_MESH - "mesh"
-|           |                 | *dflt*: DEFAULT_GRID_MODE = GRID_MODE_MESH
-|           |                 | *[gschem_options]*
+`#`         |  notes          | g_register.c, g_rc.c                         | system-gschemrc expr                        | new cfg: group name | new cfg: key name
+------------|-----------------|----------------------------------------------|---------------------------------------------|---------------------|------------------
+[10](#d10)  |                 | **snap-size**                                | ( snap-size 100 )                           |                     |
+|           |                 | *ivar*: default_snap_size                    |                                             |                     |
+|           |                 | *opt*:  snap_size                            |                                             |                     |
+|           |                 | *val*:  [int]                                |                                             |                     |
+|           |                 | *val*:  MINIMUM_SNAP_SIZE = 1                |                                             |                     |
+|           |                 | *val*:  MAXIMUM_SNAP_SIZE = 102400           |                                             |                     |
+|           |`[H]`            | *fbck*: 100                                  |                                             |                     |
+|           |                 | *dflt*: DEFAULT_SNAP_SIZE = 100              |                                             |                     |
+|           |                 | *[gschem_options]*                           |                                             |                     |
+[11](#d11)  |                 | **netconn-rubberband**                       | ( netconn-rubberband <u>"enabled"</u> )     |                     |
+|           |                 | *ivar*: default_netconn_rubberband           |                                             |                     |
+|           |                 | *opt*:  net_rubber_band_mode                 |                                             |                     |
+|           |                 | *val*:  TRUE  - "enabled"                    |                                             |                     |
+|           |                 | *val*:  FALSE - "disabled"                   |                                             |                     |
+|           |                 | *dflt*: <u>DEFAULT_NET_RUBBER_BAND_MODE = FALSE</u> |                                      |                     |
+|           |                 | *[gschem_options]*                           |                                             |                     |
+[12](#d12)  |                 | **magnetic-net-mode**                        | ( magnetic-net-mode "enabled" )             |                     |
+|           |                 | *ivar*: default_magnetic_net_mode            |                                             |                     |
+|           |                 | *opt*:  magnetic_net_mode                    |                                             |                     |
+|           |                 | *val*:  TRUE  - "enabled"                    |                                             |                     |
+|           |                 | *val*:  FALSE - "disabled"                   |                                             |                     |
+|           |                 | *dflt*: DEFAULT_MAGNETIC_NET_MODE = TRUE     |                                             |                     |
+|           |                 | *[gschem_options]*                           |                                             |                     |
+[13](#d13)  |                 | **grid-mode**                                | ( grid-mode "mesh" )                        |                     |
+|           |                 | *ivar*: default_grid_mode                    |                                             |                     |
+|           |                 | *opt*:  grid_mode                            |                                             |                     |
+|           |                 | *val*:  GRID_MODE_NONE - "none"              |                                             |                     |
+|           |                 | *val*:  GRID_MODE_DOTS - "dots"              |                                             |                     |
+|           |                 | *val*:  GRID_MODE_MESH - "mesh"              |                                             |                     |
+|           |                 | *dflt*: DEFAULT_GRID_MODE = GRID_MODE_MESH   |                                             |                     |
+|           |                 | *[gschem_options]*                           |                                             |                     |
 <br />
 <br />
 
 
 #### E: Members of  `struct st_gschem_toplevel` (`schematic/include/gschem_toplevel.h`):
-`#`         |  notes          | g_register.c, g_rc.c                         | system-gschemrc expr                        | TODO
-------------|-----------------|----------------------------------------------|---------------------------------------------|------
-[14](#d14)  |                 | **net-direction-mode**                       | ( net-direction-mode "enabled" )
-|           |                 | *ivar*: default_net_direction_mode
-|           |                 | *topl*: net_direction_mode
-|           |                 | *val*:  TRUE  - "enabled"
-|           |                 | *val*:  FALSE - "disabled"
-|           |                 | *dflt*: TRUE
-[15](#d15)  |                 | **net-selection-mode**                       | ( net-selection-mode <u>"enabled_net"</u> )
-|           |                 | *ivar*: default_net_selection_mode
-|           |`[H]`            | *topl*: net_selection_mode
-|           |                 | *val*:  0 - "disabled"
-|           |                 | *val*:  2 - "enabled_net"
-|           |                 | *val*:  3 - "enabled_all"
-|           |                 | *dflt*: <u>0</u>
-[16](#d16)  |                 | **zoom-with-pan**                            | ( zoom-with-pan "enabled" )
-|           |                 | *ivar*: default_zoom_with_pan
-|           |                 | *topl*: zoom_with_pan
-|           |                 | *val*:  TRUE  - "enabled"
-|           |                 | *val*:  FALSE - "disabled"
-|           |                 | *dflt*: TRUE
-[17](#d17)  |                 | **action-feedback-mode**                     | ( action-feedback-mode "outline" )
-|           |                 | *ivar*: default_actionfeedback_mode
-|           |                 | *topl*: actionfeedback_mode
-|           |                 | *val*:  OUTLINE     - "outline"
-|           |                 | *val*:  BOUNDINGBOX - "boundingbox"
-|           |                 | *dflt*: OUTLINE
-|           |                 | *[gschem_defines]*
-[18](#d18)  |                 | **scrollbars**                               | ( scrollbars "enabled" )
-|           |                 | *ivar*: default_scrollbars_flag
-|           |                 | *topl*: scrollbars_flag
-|           |                 | *val*:  TRUE  - "enabled"
-|           |                 | *val*:  FALSE - "disabled"
-|           |                 | *dflt*: TRUE
-[19](#d19)  |                 | **embed-components**                         | ( embed-components "disabled" )
-|           |                 | *ivar*: default_embed_complex
-|           |                 | *topl*: embed_complex
-|           |                 | *val*:  TRUE  - "enabled"
-|           |                 | *val*:  FALSE - "disabled"
-|           |                 | *dflt*: FALSE
-[20](#d20)  |                 | **logging**                                  | ( logging "enabled" )
-|           |                 | *ivar*: default_do_logging
-|           |                 | *topl*: do_logging
-|           |                 | *val*:  TRUE  - "enabled"
-|           |                 | *val*:  FALSE - "disabled"
-|           |                 | *dflt*: TRUE
-[21](#d21)  |                 | **text-size**                                | ( text-size 10 )
-|           |                 | *ivar*: default_text_size
-|           |                 | *topl*: text_size
-|           |                 | *val*:  [int]
-|           |                 | *val*:  MINIMUM_TEXT_SIZE = 1
-|           |                 | *dflt*: DEFAULT_TEXT_SIZE = 10
-|           |                 | *[geda_text_object]*
-[22](#d22)  |                 | **text-caps-style**                          | ( text-caps-style <u>"both"</u> )
-|           |                 | *ivar*: default_text_caps
-|           |                 | *topl*: text_caps
-|           |                 | *val*:  LOWER - "lower"
-|           |                 | *val*:  UPPER - "upper"
-|           |                 | *val*:  BOTH  - "both"
-|           |                 | *dflt*: <u>LOWER</u>
-|           |                 | *[gschem_defines]*
-[23](#d23)  |                 | **image-color**                              | ( image-color <u>"enabled"</u> )
-|           |                 | *ivar*: default_image_color
-|           |                 | *topl*: image_color
-|           |                 | *val*:  TRUE  - "enabled"
-|           |                 | *val*:  FALSE - "disabled"
-|           |                 | *dflt*: <u>FALSE</u>
-[24](#d24)  |                 | **log-window**                               | ( log-window "startup" )
-|           |                 | *ivar*: default_log_window
-|           |                 | *topl*: log_window
-|           |                 | *val*:  MAP_ON_STARTUP - "startup"
-|           |                 | *val*:  MAP_LATER      - "later"
-|           |                 | *dflt*: MAP_ON_STARTUP
-|           |                 | *[gschem_defines]*
-[25](#d25)  |                 | **log-window-type**                          | ( log-window-type "decorated" )
-|           |                 | *ivar*: default_log_window_type
-|           |                 | *topl*: log_window_type
-|           |                 | *val*:  TRANSIENT - "transient"
-|           |                 | *val*:  DECORATED - "decorated"
-|           |                 | *dflt*: DECORATED
-|           |                 | *[gschem_defines]*
-[26](#d26)  |                 | **third-button**                             | ( third-button "popup" )
-|           |                 | *ivar*: default_third_button
-|           |                 | *topl*: third_button
-|           |                 | *val*:  POPUP_ENABLED    - "popup"
-|           |                 | *val*:  MOUSEPAN_ENABLED - "mousepan"
-|           |                 | *dflt*: POPUP_ENABLED
-|           |                 | *[gschem_defines]*
-[27](#d27)  |                 | **third-button-cancel**                      | ( third-button-cancel "enabled" )
-|           |                 | *ivar*: default_third_button_cancel
-|           |                 | *topl*: third_button_cancel
-|           |                 | *val*:  TRUE  - "enabled"
-|           |                 | *val*:  FALSE - "disabled"
-|           |                 | *dflt*: TRUE
-[28](#d28)  |                 | **middle-button**                            | ( middle-button <u>"mousepan"</u> )
-|           |                 | *ivar*: default_middle_button
-|           |                 | *topl*: middle_button
-|           |                 | *val*:  STROKE - "stroke"
-|           |                 | *val*:  REPEAT - "repeat"
-|           |                 | *val*:  ACTION - "action"
-|           |                 | *val*:  MID_MOUSEPAN_ENABLED - "mousepan"
-|           |                 | *dflt*: <u>HAVE_LIBSTROKE ? STROKE : REPEAT</u>
-|           |                 | *[gschem_defines]*
-[29](#d29)  |                 | **scroll-wheel**                             | ( scroll-wheel "classic" )
-|           |                 | *ivar*: default_scroll_wheel
-|           |                 | *topl*: scroll_wheel
-|           |                 | *val*:  SCROLL_WHEEL_CLASSIC - "classic"
-|           |                 | *val*:  SCROLL_WHEEL_GTK     - "gtk"
-|           |                 | *dflt*: SCROLL_WHEEL_CLASSIC
-|           |                 | *[gschem_defines]*
-[30](#d30)  |                 | **net-consolidate**                          | ( net-consolidate "enabled" )
-|           |                 | *ivar*: default_net_consolidate
-|           |                 | *topl*: net_consolidate
-|           |                 | *val*:  TRUE  - "enabled"
-|           |                 | *val*:  FALSE - "disabled"
-|           |                 | *dflt*: TRUE
-[31](#d31)  |                 | **file-preview**                             | ( file-preview <u>"enabled"</u> )
-|           |                 | *ivar*: default_file_preview
-|           |                 | *topl*: file_preview
-|           |                 | *val*:  TRUE  - "enabled"
-|           |                 | *val*:  FALSE - "disabled"
-|           |                 | *dflt*: <u>FALSE</u>
-[32](#d32)  |                 | **enforce-hierarchy**                        | ( enforce-hierarchy "enabled" )
-|           |                 | *ivar*: default_enforce_hierarchy
-|           |                 | *topl*: enforce_hierarchy
-|           |                 | *val*:  TRUE  - "enabled"
-|           |                 | *val*:  FALSE - "disabled"
-|           |                 | *dflt*: TRUE
-[33](#d33)  |                 | **fast-mousepan**                            | ( fast-mousepan "enabled" )
-|           |                 | *ivar*: default_fast_mousepan
-|           |                 | *topl*: fast_mousepan
-|           |                 | *val*:  TRUE  - "enabled"
-|           |                 | *val*:  FALSE - "disabled"
-|           |                 | *dflt*: TRUE
-[34](#d34)  |                 | **raise-dialog-boxes-on-expose**             | ( raise-dialog-boxes-on-expose "disabled" )
-|           |                 | *ivar*: default_raise_dialog_boxes
-|           |                 | *topl*: raise_dialog_boxes
-|           |                 | *val*:  TRUE  - "enabled"
-|           |                 | *val*:  FALSE - "disabled"
-|           |                 | *dflt*: FALSE
-[35](#d35)  |                 | **continue-component-place**                 | ( continue-component-place "enabled" )
-|           |                 | *ivar*: default_continue_component_place
-|           |                 | *topl*: continue_component_place
-|           |                 | *val*:  TRUE  - "enabled"
-|           |                 | *val*:  FALSE - "disabled"
-|           |                 | *dflt*: TRUE
-[36](#d36)  |`[H]`            | **undo-levels**                              | ( undo-levels <u>10</u> )
-|           |                 | *ivar*: default_undo_levels
-|           |                 | *topl*: undo_levels
-|           |                 | *val*:  [int]
-|           |                 | *fbck*: 10
-|           |                 | *dflt*: <u>20</u>
-[37](#d37)  |                 | **undo-control**                             | ( undo-control "enabled" )
-|           |                 | *ivar*: default_undo_control
-|           |                 | *topl*: undo_control
-|           |                 | *val*:  TRUE  - "enabled"
-|           |                 | *val*:  FALSE - "disabled"
-|           |                 | *dflt*: TRUE
-[38](#d38)  |                 | **undo-type**                                | ( undo-type "disk" )
-|           |                 | *ivar*: default_undo_control
-|           |                 | *topl*: undo_control
-|           |                 | *val*:  UNDO_DISK   - "disk"
-|           |                 | *val*:  UNDO_MEMORY - "memory"
-|           |                 | *dflt*: UNDO_DISK
-|           |                 | *[gschem_defines]*
-[39](#d39)  |                 | **undo-panzoom**                             | ( undo-panzoom <u>"enabled"</u> )
-|           |                 | *ivar*: default_undo_panzoom
-|           |                 | *topl*: undo_panzoom
-|           |                 | *val*:  TRUE  - "enabled"
-|           |                 | *val*:  FALSE - "disabled"
-|           |                 | *dflt*: <u>FALSE</u>
-[40](#d40)  |                 | **draw-grips**                               | ( draw-grips "enabled" )
-|           |                 | *ivar*: default_draw_grips
-|           |                 | *topl*: draw_grips
-|           |                 | *val*:  TRUE  - "enabled"
-|           |                 | *val*:  FALSE - "disabled"
-|           |                 | *dflt*: TRUE
-[41](#d41)  |                 | **warp-cursor**                              | ( warp-cursor "enabled" )
-|           |                 | *ivar*: default_warp_cursor
-|           |                 | *topl*: warp_cursor
-|           |                 | *val*:  TRUE  - "enabled"
-|           |                 | *val*:  FALSE - "disabled"
-|           |                 | *dflt*: TRUE
-[42](#d42)  |                 | **toolbars**                                 | ( toolbars "enabled" )
-|           |                 | *ivar*: default_toolbars
-|           |                 | *topl*: toolbars
-|           |                 | *val*:  TRUE  - "enabled"
-|           |                 | *val*:  FALSE - "disabled"
-|           |                 | *dflt*: TRUE
-[43](#d43)  |                 | **handleboxes**                              | ( handleboxes "enabled" )
-|           |                 | *ivar*: default_handleboxes
-|           |                 | *topl*: handleboxes
-|           |                 | *val*:  TRUE  - "enabled"
-|           |                 | *val*:  FALSE - "disabled"
-|           |                 | *dflt*: TRUE
-[44](#d44)  |`[H]`            | **bus-ripper-size**                          | ( bus-ripper-size 200 )
-|           |                 | *ivar*: default_bus_ripper_size
-|           |                 | *topl*: bus_ripper_size
-|           |                 | *val*:  [int]
-|           |                 | *fbck*: 200
-|           |                 | *dflt*: 200
-[45](#d45)  |                 | **bus-ripper-type**                          | ( bus-ripper-type "component" )
-|           |                 | *ivar*: default_bus_ripper_type
-|           |                 | *topl*: bus_ripper_type
-|           |                 | *val*:  COMP_BUS_RIPPER - "component"
-|           |                 | *val*:  NET_BUS_RIPPER  - "net"
-|           |                 | *dflt*: COMP_BUS_RIPPER
-|           |                 | *[gschem_defines]*
-[46](#d46)  |                 | **bus-ripper-rotation**                      | ( bus-ripper-rotation "non-symmetric" )
-|           |                 | *ivar*: default_bus_ripper_rotation
-|           |                 | *topl*: bus_ripper_rotation
-|           |                 | *val*:  SYMMETRIC     - "symmetric"
-|           |                 | *val*:  NON_SYMMETRIC - "non-symmetric"
-|           |                 | *dflt*: NON_SYMMETRIC
-|           |                 | *[gschem_defines]*
-[47](#d47)  |                 | **force-boundingbox**                        | ( force-boundingbox "disabled" )
-|           |                 | *ivar*: default_force_boundingbox
-|           |                 | *topl*: force_boundingbox
-|           |                 | *val*:  TRUE  - "enabled"
-|           |                 | *val*:  FALSE - "disabled"
-|           |                 | *dflt*: FALSE
-[48](#d48)  |`[H]`            | **dots-grid-dot-size**                       | ( dots-grid-dot-size 1 )
-|           |                 | *ivar*: default_dots_grid_dot_size
-|           |                 | *topl*: dots_grid_dot_size
-|           |                 | *val*:  [int]
-|           |                 | *fbck*: 1
-|           |                 | *dflt*: 1
-[49](#d49)  |                 | **dots-grid-mode**                           | ( dots-grid-mode "variable" )
-|           |                 | *ivar*: default_dots_grid_mode
-|           |                 | *topl*: dots_grid_mode
-|           |                 | *val*:  DOTS_GRID_VARIABLE_MODE - "variable"
-|           |                 | *val*:  DOTS_GRID_FIXED_MODE    - "fixed"
-|           |                 | *dflt*: DOTS_GRID_VARIABLE_MODE
-|           |                 | *[gschem_defines]*
-[50](#d50)  |`[H]`            | **dots-grid-fixed-threshold**                | ( dots-grid-fixed-threshold 10 )
-|           |                 | *ivar*: default_dots_grid_fixed_threshold
-|           |                 | *topl*: dots_grid_fixed_threshold
-|           |                 | *val*:  [int]
-|           |                 | *fbck*: 10
-|           |                 | *dflt*: 10
-[51](#d51)  |`[H]`            | **mesh-grid-display-threshold**              | ( mesh-grid-display-threshold 3 )
-|           |                 | *ivar*: default_mesh_grid_display_threshold
-|           |                 | *topl*: mesh_grid_display_threshold
-|           |                 | *val*:  [int]
-|           |                 | *fbck*: 3
-|           |                 | *dflt*: 3
-[52](#d52)  |`[H]` `[N]`      | **add-attribute-offset**                     | ( add-attribute-offset 50 )
-|           |                 | *ivar*: default_add_attribute_offset
-|           |                 | *topl*: add_attribute_offset
-|           |                 | *val*:  [int]
-|           |                 | *fbck*: 50
-|           |                 | *dflt*: 50
+`#`         |  notes          | g_register.c, g_rc.c                         | system-gschemrc expr                        | new cfg: group name | new cfg: key name
+------------|-----------------|----------------------------------------------|---------------------------------------------|---------------------|------------------
+[14](#d14)  |                 | **net-direction-mode**                       | ( net-direction-mode "enabled" )            |                     |
+|           |                 | *ivar*: default_net_direction_mode           |                                             |                     |
+|           |                 | *topl*: net_direction_mode                   |                                             |                     |
+|           |                 | *val*:  TRUE  - "enabled"                    |                                             |                     |
+|           |                 | *val*:  FALSE - "disabled"                   |                                             |                     |
+|           |                 | *dflt*: TRUE                                 |                                             |                     |
+[15](#d15)  |                 | **net-selection-mode**                       | ( net-selection-mode <u>"enabled_net"</u> ) |                     |
+|           |                 | *ivar*: default_net_selection_mode           |                                             |                     |
+|           |`[H]`            | *topl*: net_selection_mode                   |                                             |                     |
+|           |                 | *val*:  0 - "disabled"                       |                                             |                     |
+|           |                 | *val*:  2 - "enabled_net"                    |                                             |                     |
+|           |                 | *val*:  3 - "enabled_all"                    |                                             |                     |
+|           |                 | *dflt*: <u>0</u>                             |                                             |                     |
+[16](#d16)  |                 | **zoom-with-pan**                            | ( zoom-with-pan "enabled" )                 |                     |
+|           |                 | *ivar*: default_zoom_with_pan                |                                             |                     |
+|           |                 | *topl*: zoom_with_pan                        |                                             |                     |
+|           |                 | *val*:  TRUE  - "enabled"                    |                                             |                     |
+|           |                 | *val*:  FALSE - "disabled"                   |                                             |                     |
+|           |                 | *dflt*: TRUE                                 |                                             |                     |
+[17](#d17)  |                 | **action-feedback-mode**                     | ( action-feedback-mode "outline" )          |                     |
+|           |                 | *ivar*: default_actionfeedback_mode          |                                             |                     |
+|           |                 | *topl*: actionfeedback_mode                  |                                             |                     |
+|           |                 | *val*:  OUTLINE     - "outline"              |                                             |                     |
+|           |                 | *val*:  BOUNDINGBOX - "boundingbox"          |                                             |                     |
+|           |                 | *dflt*: OUTLINE                              |                                             |                     |
+|           |                 | *[gschem_defines]*                           |                                             |                     |
+[18](#d18)  |                 | **scrollbars**                               | ( scrollbars "enabled" )                    |                     |
+|           |                 | *ivar*: default_scrollbars_flag              |                                             |                     |
+|           |                 | *topl*: scrollbars_flag                      |                                             |                     |
+|           |                 | *val*:  TRUE  - "enabled"                    |                                             |                     |
+|           |                 | *val*:  FALSE - "disabled"                   |                                             |                     |
+|           |                 | *dflt*: TRUE                                 |                                             |                     |
+[19](#d19)  |                 | **embed-components**                         | ( embed-components "disabled" )             |                     |
+|           |                 | *ivar*: default_embed_complex                |                                             |                     |
+|           |                 | *topl*: embed_complex                        |                                             |                     |
+|           |                 | *val*:  TRUE  - "enabled"                    |                                             |                     |
+|           |                 | *val*:  FALSE - "disabled"                   |                                             |                     |
+|           |                 | *dflt*: FALSE                                |                                             |                     |
+[20](#d20)  |                 | **logging**                                  | ( logging "enabled" )                       |                     |
+|           |                 | *ivar*: default_do_logging                   |                                             |                     |
+|           |                 | *topl*: do_logging                           |                                             |                     |
+|           |                 | *val*:  TRUE  - "enabled"                    |                                             |                     |
+|           |                 | *val*:  FALSE - "disabled"                   |                                             |                     |
+|           |                 | *dflt*: TRUE                                 |                                             |                     |
+[21](#d21)  |                 | **text-size**                                | ( text-size 10 )                            |                     |
+|           |                 | *ivar*: default_text_size                    |                                             |                     |
+|           |                 | *topl*: text_size                            |                                             |                     |
+|           |                 | *val*:  [int]                                |                                             |                     |
+|           |                 | *val*:  MINIMUM_TEXT_SIZE = 1                |                                             |                     |
+|           |                 | *dflt*: DEFAULT_TEXT_SIZE = 10               |                                             |                     |
+|           |                 | *[geda_text_object]*                         |                                             |                     |
+[22](#d22)  |                 | **text-caps-style**                          | ( text-caps-style <u>"both"</u> )           |                     |
+|           |                 | *ivar*: default_text_caps                    |                                             |                     |
+|           |                 | *topl*: text_caps                            |                                             |                     |
+|           |                 | *val*:  LOWER - "lower"                      |                                             |                     |
+|           |                 | *val*:  UPPER - "upper"                      |                                             |                     |
+|           |                 | *val*:  BOTH  - "both"                       |                                             |                     |
+|           |                 | *dflt*: <u>LOWER</u>                         |                                             |                     |
+|           |                 | *[gschem_defines]*                           |                                             |                     |
+[23](#d23)  |                 | **image-color**                              | ( image-color <u>"enabled"</u> )            |                     |
+|           |                 | *ivar*: default_image_color                  |                                             |                     |
+|           |                 | *topl*: image_color                          |                                             |                     |
+|           |                 | *val*:  TRUE  - "enabled"                    |                                             |                     |
+|           |                 | *val*:  FALSE - "disabled"                   |                                             |                     |
+|           |                 | *dflt*: <u>FALSE</u>                         |                                             |                     |
+[24](#d24)  |                 | **log-window**                               | ( log-window "startup" )                    |                     |
+|           |                 | *ivar*: default_log_window                   |                                             |                     |
+|           |                 | *topl*: log_window                           |                                             |                     |
+|           |                 | *val*:  MAP_ON_STARTUP - "startup"           |                                             |                     |
+|           |                 | *val*:  MAP_LATER      - "later"             |                                             |                     |
+|           |                 | *dflt*: MAP_ON_STARTUP                       |                                             |                     |
+|           |                 | *[gschem_defines]*                           |                                             |                     |
+[25](#d25)  |                 | **log-window-type**                          | ( log-window-type "decorated" )             |                     |
+|           |                 | *ivar*: default_log_window_type              |                                             |                     |
+|           |                 | *topl*: log_window_type                      |                                             |                     |
+|           |                 | *val*:  TRANSIENT - "transient"              |                                             |                     |
+|           |                 | *val*:  DECORATED - "decorated"              |                                             |                     |
+|           |                 | *dflt*: DECORATED                            |                                             |                     |
+|           |                 | *[gschem_defines]*                           |                                             |                     |
+[26](#d26)  |                 | **third-button**                             | ( third-button "popup" )                    |                     |
+|           |                 | *ivar*: default_third_button                 |                                             |                     |
+|           |                 | *topl*: third_button                         |                                             |                     |
+|           |                 | *val*:  POPUP_ENABLED    - "popup"           |                                             |                     |
+|           |                 | *val*:  MOUSEPAN_ENABLED - "mousepan"        |                                             |                     |
+|           |                 | *dflt*: POPUP_ENABLED                        |                                             |                     |
+|           |                 | *[gschem_defines]*                           |                                             |                     |
+[27](#d27)  |                 | **third-button-cancel**                      | ( third-button-cancel "enabled" )           |                     |
+|           |                 | *ivar*: default_third_button_cancel          |                                             |                     |
+|           |                 | *topl*: third_button_cancel                  |                                             |                     |
+|           |                 | *val*:  TRUE  - "enabled"                    |                                             |                     |
+|           |                 | *val*:  FALSE - "disabled"                   |                                             |                     |
+|           |                 | *dflt*: TRUE                                 |                                             |                     |
+[28](#d28)  |                 | **middle-button**                            | ( middle-button <u>"mousepan"</u> )         |                     |
+|           |                 | *ivar*: default_middle_button                |                                             |                     |
+|           |                 | *topl*: middle_button                        |                                             |                     |
+|           |                 | *val*:  STROKE - "stroke"                    |                                             |                     |
+|           |                 | *val*:  REPEAT - "repeat"                    |                                             |                     |
+|           |                 | *val*:  ACTION - "action"                    |                                             |                     |
+|           |                 | *val*:  MID_MOUSEPAN_ENABLED - "mousepan"    |                                             |                     |
+|           |                 | *dflt*: <u>HAVE_LIBSTROKE ? STROKE : REPEAT</u> |                                          u                     u
+|           |                 | *[gschem_defines]*                           |                                             |                     |
+[29](#d29)  |                 | **scroll-wheel**                             | ( scroll-wheel "classic" )                  |                     |
+|           |                 | *ivar*: default_scroll_wheel                 |                                             |                     |
+|           |                 | *topl*: scroll_wheel                         |                                             |                     |
+|           |                 | *val*:  SCROLL_WHEEL_CLASSIC - "classic"     |                                             |                     |
+|           |                 | *val*:  SCROLL_WHEEL_GTK     - "gtk"         |                                             |                     |
+|           |                 | *dflt*: SCROLL_WHEEL_CLASSIC                 |                                             |                     |
+|           |                 | *[gschem_defines]*                           |                                             |                     |
+[30](#d30)  |                 | **net-consolidate**                          | ( net-consolidate "enabled" )               |                     |
+|           |                 | *ivar*: default_net_consolidate              |                                             |                     |
+|           |                 | *topl*: net_consolidate                      |                                             |                     |
+|           |                 | *val*:  TRUE  - "enabled"                    |                                             |                     |
+|           |                 | *val*:  FALSE - "disabled"                   |                                             |                     |
+|           |                 | *dflt*: TRUE                                 |                                             |                     |
+[31](#d31)  |                 | **file-preview**                             | ( file-preview <u>"enabled"</u> )           |                     |
+|           |                 | *ivar*: default_file_preview                 |                                             |                     |
+|           |                 | *topl*: file_preview                         |                                             |                     |
+|           |                 | *val*:  TRUE  - "enabled"                    |                                             |                     |
+|           |                 | *val*:  FALSE - "disabled"                   |                                             |                     |
+|           |                 | *dflt*: <u>FALSE</u>                         |                                             |                     |
+[32](#d32)  |                 | **enforce-hierarchy**                        | ( enforce-hierarchy "enabled" )             |                     |
+|           |                 | *ivar*: default_enforce_hierarchy            |                                             |                     |
+|           |                 | *topl*: enforce_hierarchy                    |                                             |                     |
+|           |                 | *val*:  TRUE  - "enabled"                    |                                             |                     |
+|           |                 | *val*:  FALSE - "disabled"                   |                                             |                     |
+|           |                 | *dflt*: TRUE                                 |                                             |                     |
+[33](#d33)  |                 | **fast-mousepan**                            | ( fast-mousepan "enabled" )                 |                     |
+|           |                 | *ivar*: default_fast_mousepan                |                                             |                     |
+|           |                 | *topl*: fast_mousepan                        |                                             |                     |
+|           |                 | *val*:  TRUE  - "enabled"                    |                                             |                     |
+|           |                 | *val*:  FALSE - "disabled"                   |                                             |                     |
+|           |                 | *dflt*: TRUE                                 |                                             |                     |
+[34](#d34)  |                 | **raise-dialog-boxes-on-expose**             | ( raise-dialog-boxes-on-expose "disabled" ) |                     |
+|           |                 | *ivar*: default_raise_dialog_boxes           |                                             |                     |
+|           |                 | *topl*: raise_dialog_boxes                   |                                             |                     |
+|           |                 | *val*:  TRUE  - "enabled"                    |                                             |                     |
+|           |                 | *val*:  FALSE - "disabled"                   |                                             |                     |
+|           |                 | *dflt*: FALSE                                |                                             |                     |
+[35](#d35)  |                 | **continue-component-place**                 | ( continue-component-place "enabled" )      |                     |
+|           |                 | *ivar*: default_continue_component_place     |                                             |                     |
+|           |                 | *topl*: continue_component_place             |                                             |                     |
+|           |                 | *val*:  TRUE  - "enabled"                    |                                             |                     |
+|           |                 | *val*:  FALSE - "disabled"                   |                                             |                     |
+|           |                 | *dflt*: TRUE                                 |                                             |                     |
+[36](#d36)  |`[H]`            | **undo-levels**                              | ( undo-levels <u>10</u> )                   |                     |
+|           |                 | *ivar*: default_undo_levels                  |                                             |                     |
+|           |                 | *topl*: undo_levels                          |                                             |                     |
+|           |                 | *val*:  [int]                                |                                             |                     |
+|           |                 | *fbck*: 10                                   |                                             |                     |
+|           |                 | *dflt*: <u>20</u>                            |                                             |                     |
+[37](#d37)  |                 | **undo-control**                             | ( undo-control "enabled" )                  |                     |
+|           |                 | *ivar*: default_undo_control                 |                                             |                     |
+|           |                 | *topl*: undo_control                         |                                             |                     |
+|           |                 | *val*:  TRUE  - "enabled"                    |                                             |                     |
+|           |                 | *val*:  FALSE - "disabled"                   |                                             |                     |
+|           |                 | *dflt*: TRUE                                 |                                             |                     |
+[38](#d38)  |                 | **undo-type**                                | ( undo-type "disk" )                        |                     |
+|           |                 | *ivar*: default_undo_control                 |                                             |                     |
+|           |                 | *topl*: undo_control                         |                                             |                     |
+|           |                 | *val*:  UNDO_DISK   - "disk"                 |                                             |                     |
+|           |                 | *val*:  UNDO_MEMORY - "memory"               |                                             |                     |
+|           |                 | *dflt*: UNDO_DISK                            |                                             |                     |
+|           |                 | *[gschem_defines]*                           |                                             |                     |
+[39](#d39)  |                 | **undo-panzoom**                             | ( undo-panzoom <u>"enabled"</u> )           |                     |
+|           |                 | *ivar*: default_undo_panzoom                 |                                             |                     |
+|           |                 | *topl*: undo_panzoom                         |                                             |                     |
+|           |                 | *val*:  TRUE  - "enabled"                    |                                             |                     |
+|           |                 | *val*:  FALSE - "disabled"                   |                                             |                     |
+|           |                 | *dflt*: <u>FALSE</u>                         |                                             |                     |
+[40](#d40)  |                 | **draw-grips**                               | ( draw-grips "enabled" )                    |                     |
+|           |                 | *ivar*: default_draw_grips                   |                                             |                     |
+|           |                 | *topl*: draw_grips                           |                                             |                     |
+|           |                 | *val*:  TRUE  - "enabled"                    |                                             |                     |
+|           |                 | *val*:  FALSE - "disabled"                   |                                             |                     |
+|           |                 | *dflt*: TRUE                                 |                                             |                     |
+[41](#d41)  |                 | **warp-cursor**                              | ( warp-cursor "enabled" )                   |                     |
+|           |                 | *ivar*: default_warp_cursor                  |                                             |                     |
+|           |                 | *topl*: warp_cursor                          |                                             |                     |
+|           |                 | *val*:  TRUE  - "enabled"                    |                                             |                     |
+|           |                 | *val*:  FALSE - "disabled"                   |                                             |                     |
+|           |                 | *dflt*: TRUE                                 |                                             |                     |
+[42](#d42)  |                 | **toolbars**                                 | ( toolbars "enabled" )                      |                     |
+|           |                 | *ivar*: default_toolbars                     |                                             |                     |
+|           |                 | *topl*: toolbars                             |                                             |                     |
+|           |                 | *val*:  TRUE  - "enabled"                    |                                             |                     |
+|           |                 | *val*:  FALSE - "disabled"                   |                                             |                     |
+|           |                 | *dflt*: TRUE                                 |                                             |                     |
+[43](#d43)  |                 | **handleboxes**                              | ( handleboxes "enabled" )                   |                     |
+|           |                 | *ivar*: default_handleboxes                  |                                             |                     |
+|           |                 | *topl*: handleboxes                          |                                             |                     |
+|           |                 | *val*:  TRUE  - "enabled"                    |                                             |                     |
+|           |                 | *val*:  FALSE - "disabled"                   |                                             |                     |
+|           |                 | *dflt*: TRUE                                 |                                             |                     |
+[44](#d44)  |`[H]`            | **bus-ripper-size**                          | ( bus-ripper-size 200 )                     |                     |
+|           |                 | *ivar*: default_bus_ripper_size              |                                             |                     |
+|           |                 | *topl*: bus_ripper_size                      |                                             |                     |
+|           |                 | *val*:  [int]                                |                                             |                     |
+|           |                 | *fbck*: 200                                  |                                             |                     |
+|           |                 | *dflt*: 200                                  |                                             |                     |
+[45](#d45)  |                 | **bus-ripper-type**                          | ( bus-ripper-type "component" )             |                     |
+|           |                 | *ivar*: default_bus_ripper_type              |                                             |                     |
+|           |                 | *topl*: bus_ripper_type                      |                                             |                     |
+|           |                 | *val*:  COMP_BUS_RIPPER - "component"        |                                             |                     |
+|           |                 | *val*:  NET_BUS_RIPPER  - "net"              |                                             |                     |
+|           |                 | *dflt*: COMP_BUS_RIPPER                      |                                             |                     |
+|           |                 | *[gschem_defines]*                           |                                             |                     |
+[46](#d46)  |                 | **bus-ripper-rotation**                      | ( bus-ripper-rotation "non-symmetric" )     |                     |
+|           |                 | *ivar*: default_bus_ripper_rotation          |                                             |                     |
+|           |                 | *topl*: bus_ripper_rotation                  |                                             |                     |
+|           |                 | *val*:  SYMMETRIC     - "symmetric"          |                                             |                     |
+|           |                 | *val*:  NON_SYMMETRIC - "non-symmetric"      |                                             |                     |
+|           |                 | *dflt*: NON_SYMMETRIC                        |                                             |                     |
+|           |                 | *[gschem_defines]*                           |                                             |                     |
+[47](#d47)  |                 | **force-boundingbox**                        | ( force-boundingbox "disabled" )            |                     |
+|           |                 | *ivar*: default_force_boundingbox            |                                             |                     |
+|           |                 | *topl*: force_boundingbox                    |                                             |                     |
+|           |                 | *val*:  TRUE  - "enabled"                    |                                             |                     |
+|           |                 | *val*:  FALSE - "disabled"                   |                                             |                     |
+|           |                 | *dflt*: FALSE                                |                                             |                     |
+[48](#d48)  |`[H]`            | **dots-grid-dot-size**                       | ( dots-grid-dot-size 1 )                    |                     |
+|           |                 | *ivar*: default_dots_grid_dot_size           |                                             |                     |
+|           |                 | *topl*: dots_grid_dot_size                   |                                             |                     |
+|           |                 | *val*:  [int]                                |                                             |                     |
+|           |                 | *fbck*: 1                                    |                                             |                     |
+|           |                 | *dflt*: 1                                    |                                             |                     |
+[49](#d49)  |                 | **dots-grid-mode**                           | ( dots-grid-mode "variable" )               |                     |
+|           |                 | *ivar*: default_dots_grid_mode               |                                             |                     |
+|           |                 | *topl*: dots_grid_mode                       |                                             |                     |
+|           |                 | *val*:  DOTS_GRID_VARIABLE_MODE - "variable" |                                             |                     |
+|           |                 | *val*:  DOTS_GRID_FIXED_MODE    - "fixed"    |                                             |                     |
+|           |                 | *dflt*: DOTS_GRID_VARIABLE_MODE              |                                             |                     |
+|           |                 | *[gschem_defines]*                           |                                             |                     |
+[50](#d50)  |`[H]`            | **dots-grid-fixed-threshold**                | ( dots-grid-fixed-threshold 10 )            |                     |
+|           |                 | *ivar*: default_dots_grid_fixed_threshold    |                                             |                     |
+|           |                 | *topl*: dots_grid_fixed_threshold            |                                             |                     |
+|           |                 | *val*:  [int]                                |                                             |                     |
+|           |                 | *fbck*: 10                                   |                                             |                     |
+|           |                 | *dflt*: 10                                   |                                             |                     |
+[51](#d51)  |`[H]`            | **mesh-grid-display-threshold**              | ( mesh-grid-display-threshold 3 )           |                     |
+|           |                 | *ivar*: default_mesh_grid_display_threshold  |                                             |                     |
+|           |                 | *topl*: mesh_grid_display_threshold          |                                             |                     |
+|           |                 | *val*:  [int]                                |                                             |                     |
+|           |                 | *fbck*: 3                                    |                                             |                     |
+|           |                 | *dflt*: 3                                    |                                             |                     |
+[52](#d52)  |`[H]` `[N]`      | **add-attribute-offset**                     | ( add-attribute-offset 50 )                 |                     |
+|           |                 | *ivar*: default_add_attribute_offset         |                                             |                     |
+|           |                 | *topl*: add_attribute_offset                 |                                             |                     |
+|           |                 | *val*:  [int]                                |                                             |                     |
+|           |                 | *fbck*: 50                                   |                                             |                     |
+|           |                 | *dflt*: 50                                   |                                             |                     |
 <br />
 <br />
 
@@ -758,7 +758,9 @@ If these four conditions are not met, then this offset is not added.<br />
 
 #### TODO:
 
+<!--
 - `_GschemOptions::snap_mode` (`SNAP_STATE` enum)
+-->
 <br />
 <br />
 
