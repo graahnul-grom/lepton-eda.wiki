@@ -43,7 +43,7 @@ It's intended to assist us in migration to new configuration system.
 
 
 #### A: The only option from `system-gschemrc` implemented in `liblepton`:
-`#`         |  notes          | liblepton/src/{g_register,g_rc}.c            | system-gschemrc expr                        | TODO                |
+`#`         |  notes          | liblepton/src/{g_register,g_rc}.c            | system-gschemrc expr                        | TODO                | TODO
 ------------|-----------------|----------------------------------------------|---------------------------------------------|---------------------|------------------
 [1](#d1)    |                 | **bus-ripper-symname**                       | ( bus-ripper-symname "busripper-1.sym" )    |                     |
 <br />
