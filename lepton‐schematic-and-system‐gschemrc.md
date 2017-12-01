@@ -3,6 +3,12 @@
 This document lists current settings for `lepton-schematic`
 defined in `system-gschemrc` file, along with some implementation details.
 It's intended to assist us in migration to new configuration system.
+<br />
+
+Note: because of the sidebar on the right (that cannot be removed),
+the table below is somewhat shrinked. An easier to read version
+of this wiki page is available in pure HTML (here)[https://graahnul-grom.github.io/lepton-schematic-and-system-gschemrc.html].
+<br />
 
 #### Files involved:
 - [system-gschemrc](https://github.com/lepton-eda/lepton-eda/blob/master/schematic/lib/system-gschemrc.scm)
