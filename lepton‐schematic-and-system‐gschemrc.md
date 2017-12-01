@@ -57,7 +57,7 @@ of this wiki page is available in pure HTML [here](https://graahnul-grom.github.
 
 
 #### B: Global variables defined in `schematic/src/globals.c`:
-`#`         |  notes          | g_register.c, g_rc.c                         | system-gschemrc expr                        | new cfg: group name | new cfg: key name
+`#`         |  notes          | g_register.c, g_rc.c                         | system-gschemrc expr                        | new cfg: group      | new cfg: key:type
 ------------|-----------------|----------------------------------------------|---------------------------------------------|---------------------|------------------
 [2](#d2)    |                 | **logging-destination**                      | ( logging-destination "log_window" )        |                     |
 |           |                 | *ivar*: default_logging_dest                 |                                             |                     |
@@ -72,7 +72,7 @@ of this wiki page is available in pure HTML [here](https://graahnul-grom.github.
 
 
 #### C: Global variables defined in `schematic/src/i_vars.c`:
-`#`         |  notes          | g_register.c, g_rc.c                         | system-gschemrc expr                        | new cfg: group name | new cfg: key name
+`#`         |  notes          | g_register.c, g_rc.c                         | system-gschemrc expr                        | new cfg: group      | new cfg: key:type
 ------------|-----------------|----------------------------------------------|---------------------------------------------|---------------------|------------------
 [3](#d3)    |`[H]`            | **window-size**                              | ( window-size <u>900</u> <u>650</u> )       |                     |
 |           |                 | *ivar_1*: default_width                      |                                             |                     |
@@ -122,7 +122,7 @@ of this wiki page is available in pure HTML [here](https://graahnul-grom.github.
 
 
 #### D: Members of `struct _GschemOptions` (`schematic/include/gschem_options.h`):
-`#`         |  notes          | g_register.c, g_rc.c                         | system-gschemrc expr                        | new cfg: group name | new cfg: key name
+`#`         |  notes          | g_register.c, g_rc.c                         | system-gschemrc expr                        | new cfg: group      | new cfg: key:type
 ------------|-----------------|----------------------------------------------|---------------------------------------------|---------------------|------------------
 [10](#d10)  |                 | **snap-size**                                | ( snap-size 100 )                           |                     |
 |           |                 | *ivar*: default_snap_size                    |                                             |                     |
@@ -160,7 +160,7 @@ of this wiki page is available in pure HTML [here](https://graahnul-grom.github.
 
 
 #### E: Members of  `struct st_gschem_toplevel` (`schematic/include/gschem_toplevel.h`):
-`#`         |  notes          | g_register.c, g_rc.c                         | system-gschemrc expr                        | new cfg: group name | new cfg: key name
+`#`         |  notes          | g_register.c, g_rc.c                         | system-gschemrc expr                        | new cfg: group      | new cfg: key:type
 ------------|-----------------|----------------------------------------------|---------------------------------------------|---------------------|------------------
 [14](#d14)  |                 | **net-direction-mode**                       | ( net-direction-mode "enabled" )            |                     |
 |           |                 | *ivar*: default_net_direction_mode           |                                             |                     |
