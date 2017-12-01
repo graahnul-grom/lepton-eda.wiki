@@ -7,7 +7,7 @@ It's intended to assist us in migration to new configuration system.
 
 Note: because of the sidebar on the right (that cannot be removed),
 the table below is somewhat shrinked. An easier to read version
-of this wiki page is available in pure HTML (here)[https://graahnul-grom.github.io/lepton-schematic-and-system-gschemrc.html].
+of this wiki page is available in pure HTML [here](https://graahnul-grom.github.io/lepton-schematic-and-system-gschemrc.html).
 <br />
 
 #### Files involved:
