@@ -3,7 +3,7 @@
 
 ### Migrating to new configuration system
 
-* [lepton‐schematic and system‐gschemrc](wiki/lepton‐schematic-and-system‐gschemrc)
+* [lepton‐schematic and system‐gschemrc](wiki/lepton-schematic-and-system-gschemrc)
 
 Note: because of the sidebar on the right (that cannot be removed),
 the table on this page is somewhat shrinked. An easier to read version
