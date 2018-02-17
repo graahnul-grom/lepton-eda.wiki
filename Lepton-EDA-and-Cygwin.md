@@ -1,3 +1,5 @@
+Contributed by [@mario-giovinazzo](https://github.com/mario-giovinazzo).
+
 ## How to build lepton-eda on windows 64 bit under CYGWIN starting from zero.
 
 1) Download "setup-x86_64.exe" from cygwin and install cygwin base packages.
