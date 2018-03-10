@@ -1,0 +1,123 @@
+## Configuration settings for Lepton EDA
+
+### 1. lepton-schematic
+
+`[schematic.gui]` group:
+
+* `use-docks`
+  * type: boolean
+  * default value: `true`
+  * How to display widgets: as dialogs (`false`) or inside the dock widgets (`true`).
+
+* `use-tabs`
+  * type: boolean
+  * default value: `false`
+  * Whether to use tabbed GUI.
+
+
+`[schematic.tabs]` group:
+
+* `show-close-button`
+  * type: boolean
+  * default value: `true`
+  * Whether to show "close" button on each tab.
+
+* `show-up-button`
+  * type: boolean
+  * default value: `true`
+  * Whether to show "hierarchy up" button on each tab.
+
+
+`[schematic.undo]` group:
+
+* `modify-viewport`
+  * type: boolean
+  * default value: `false`
+  * Allow undo/redo operations to change pan and zoom.
+
+
+`[schematic.log-window]` group:
+
+* `font`
+  * type: string
+  * default value: `""` (empty string)
+  * Custom font for the log window (e.g. `"Monospace 10"`).
+
+
+### 2. lepton-netlist
+
+`[gnetlist]` group:
+
+* `default-net-name`
+  * type: string
+  * default value: `"unnamed_net"`
+  * Default name used for nets for which the user has set
+    no explicit name via the `netname=` or `net=` attributes.
+
+* `default-bus-name`
+  * type: string
+  * default value: `"unnamed_bus"`
+  * Default name used for buses for which the user has set
+    no explicit name via the `netname=` or `net=` attributes.
+
+* `net-naming-priority`
+  * type: string
+  * default value: `"net-attribute"`
+  * `TODO`: description.
+
+
+`[gnetlist.hierarchy]` group:
+
+* `traverse-hierarchy`
+  * type: boolean
+  * default value: `true`
+  * Turn on/off hierarchy processing.
+
+* `mangle-refdes-attribute`
+  * type: boolean
+  * default value: `true`
+  * Whether to mangle sub-schematic's `refdes` attributes.
+
+* `refdes-attribute-order`
+  * type: boolean
+  * default value: `false`
+  * While mangling `refdes` attributes, whether to append (`false`)
+    or prepend (`true`) sub-schematic's ones.
+
+* `refdes-attribute-separator`
+  * type: string
+  * default value: `"/"`
+  * Separator string used to form mangled `refdes` attribute names.
+
+* `mangle-netname-attribute`
+  * type: boolean
+  * default value: `true`
+  * Whether to mangle sub-schematic's `netname` attributes.
+
+* `netname-attribute-order`
+  * type: boolean
+  * default value: `false`
+  * While mangling `netname` attributes, whether to append (`false`)
+    or prepend (`true`) sub-schematic's ones.
+
+* `netname-attribute-separator`
+  * type: string
+  * default value: `"/"`
+  * Separator string used to form mangled `netname` attribute names.
+
+* `mangle-net-attribute`
+  * type: boolean
+  * default value: `true`
+  * Whether to mangle sub-schematic's `net` attributes.
+
+* `net-attribute-order`
+  * type: boolean
+  * default value: `false`
+  * While mangling `net` attributes, whether to append (`false`)
+    or prepend (`true`) sub-schematic's ones.
+
+* `net-attribute-separator`
+  * type: string
+  * default value: `"/"`
+  * Separator string used to form mangled `net` attribute names.
+
