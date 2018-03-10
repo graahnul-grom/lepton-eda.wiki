@@ -44,6 +44,16 @@
   * Custom font for the log window (e.g. `"Monospace 10"`).
 
 
+`[gschem]` group:
+
+* `default-filename`
+  * type: string
+  * default value: `"untitled"`
+  * Default file name for any new schematic files.
+    It is used to create filenames of the form `untitled_N.sch` where `N` is a number.
+
+
+
 ### 2. lepton-netlist
 
 `[gnetlist]` group:
