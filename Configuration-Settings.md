@@ -74,7 +74,8 @@
 * `net-naming-priority`
   * type: string
   * default value: `"net-attribute"`
-  * `TODO`: description.
+  * By default, `net=` attributes beat `netname=` attributes.
+    `TODO`: detailed description, possible values.
 
 
 `[gnetlist.hierarchy]` group:
