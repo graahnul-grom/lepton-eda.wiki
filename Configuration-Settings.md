@@ -12,7 +12,8 @@
 * `use-tabs`
   * type: boolean
   * default value: `false`
-  * Whether to use tabbed GUI.
+  * Whether to use tabbed GUI: display each schematic in its own tab
+    within GtkNotebook widget.
 
 
 `[schematic.tabs]` group:
