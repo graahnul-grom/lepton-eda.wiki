@@ -7,10 +7,20 @@ Settings are stored in `geda.conf` ini-like files and can be accessed using
 utility was named `gaf` and its description can be found on `geda-gaf`
 [wiki page](http://wiki.geda-project.org/geda:gaf_utility).
 <br />
-See also [`man lepton-cli`](https://graahnul-grom.github.io/lepton-cli.html).
+[`man lepton-cli`](https://graahnul-grom.github.io/lepton-cli.html).
 <br />
 Old-style settings for `lepton-schematic` (set via guile source code files) can be found
 [here](https://graahnul-grom.github.io/lepton-schematic-and-system-gschemrc.html).
+<br />
+See also [Specification](https://github.com/lepton-eda/lepton-eda/blob/master/docs/specifications/config-api.txt) of configuration system API.
+*gEDA Scheme Reference Manual* contains useful information (*2.5 Configuration functions*), too.
+It can be built from the Lepton EDA source tree:
+
+```bash
+cd docs/scheme-api/
+make html
+make install-html
+```
 
 
 
@@ -41,7 +51,7 @@ Usually you deal with four contexts:
   * contains per-user settings
   * `lepton-cli config` option to access context: `--user`
 
-* config file: `PATH`
+* `PATH`
   * config file: `geda.conf`
   * parent context: `USER`
   * contains settings for current directory
@@ -149,7 +159,7 @@ currently in the state of development and beta-testing.
   * default value: `*`
   * List of attribute names (semicolon-separated) that are displayed in the component select dialog.
     An empty list will disable the attribute view.
-    If the first list element is an asterisk "*", all attributes will be displayed in the alphabetical order.
+    If the first list element is an asterisk `"*"`, all attributes will be displayed in the alphabetical order.
 
 * `sort`
   * type: boolean
@@ -300,7 +310,7 @@ when it's invoked with `export` command.
 * `margins`
   * type: list of four integers in the form `TOP;LEFT;BOTTOM;RIGHT`
   * default value: `18;18;18;18`
-  * Set the widths of the margins to be used (the minimal distances from the sheet edges:
+  * Set the widths of the margins to be used (the minimal distances from the sheet edges;
     actual margins may be larger if the sizes of the chosen paper do not meet the sizes of the printed schematic).
 
 * `monochrome`
@@ -319,5 +329,5 @@ when it's invoked with `export` command.
   * default value:
   * Size the output with specific dimensions. If the size is `"auto"`,
     select the size that best fits the drawing.
-    This overrides the `paper` key.
+    This overrides the `paper` key (see previous entry).
 
