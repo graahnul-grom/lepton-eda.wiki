@@ -1,13 +1,20 @@
 ## Introduction
 
-This document describes the new-style configuration system. Settings are stored
-in `geda.conf` ini-like files and can be accessed using `lepton-cli` utility
-invoked with `config` command.
-Previously `lepton-cli` utility was named `gaf` and its description can be
-found on `geda-gaf` [wiki page](http://wiki.geda-project.org/geda:gaf_utility).
+This document describes the new-style configuration system.
+<br />
+Settings are stored in `geda.conf` ini-like files and can be accessed using
+`lepton-cli` utility invoked with `config` command. Previously `lepton-cli`
+utility was named `gaf` and its description can be found on `geda-gaf`
+[wiki page](http://wiki.geda-project.org/geda:gaf_utility).
+<br />
 See also `man lepton-cli`.
+<br />
+Old-style settings for lepton-schematic (set via guile source code files) can be found [here](https://graahnul-grom.github.io/lepton-schematic-and-system-gschemrc.html).
+
+
 
 ## Overview
+
 
 
 ## Configuration settings for tools in the Lepton EDA suite
@@ -64,6 +71,43 @@ See also `man lepton-cli`.
   * default value: `"untitled"`
   * Default file name for any new schematic files.
     It is used to create filenames of the form `untitled_N.sch` where `N` is a number.
+
+
+`[library]` group:
+
+* `component-attributes`
+  * type: string list
+  * default value: `*`
+  * List of attribute names (semicolon-separated) that are displayed in the component select dialog.
+    An empty list will disable the attribute view.
+    If the first list element is an asterisk "*", all attributes will be displayed in the alphabetical order.
+
+* `sort`
+  * type: boolean
+  * default value: `false`
+  * If "true", the component libraries are sorted alphabetically.
+    Otherwise they are sorted in the order opposite to what they were added in.
+
+
+`[printing]` group:
+
+* `layout`
+  * type: string
+  * default value: `"auto"`
+  * When using a paper size, set the orientation of the output.
+    If "auto" layout is used, the orientation that best fits the drawing will be used.
+    Possible values: "portrait", "landscape", or "auto".
+
+* `monochrome`
+  * type: boolean
+  * default value: `false`
+  * Toggle monochrome (`true`) or color (`false`) output.
+
+* `paper`
+  * type: string
+  * default value: `""`
+  * Size the output for a particular paper size.
+    The default value depends on the current locale.
 
 
 
@@ -145,4 +189,10 @@ See also `man lepton-cli`.
   * type: string
   * default value: `"/"`
   * Separator string used to form mangled `net` attribute names.
+
+
+
+### 3. lepton-cli
+The following settings controls the behaviour of `lepton-cli` utility
+when it's invoked with `export` command.
 
