@@ -1,4 +1,16 @@
-## Configuration settings for Lepton EDA
+## Introduction
+
+This document describes the new-style configuration system. Settings are stored
+in `geda.conf` ini-like files and can be accessed using `lepton-cli` utility
+invoked with `config` command.
+Previously `lepton-cli` utility was named `gaf` and its description can be
+found on `geda-gaf` [wiki page](http://wiki.geda-project.org/geda:gaf_utility).
+See also `man lepton-cli`.
+
+## Overview
+
+
+## Configuration settings for tools in the Lepton EDA suite
 
 ### 1. lepton-schematic
 
@@ -74,8 +86,9 @@
 * `net-naming-priority`
   * type: string
   * default value: `"net-attribute"`
-  * By default, `net=` attributes beat `netname=` attributes.
-    `TODO`: detailed description, possible values.
+  * Specify which attribute, `net` (`"net-attribute"`) or `netname` (`"netname-attribute"`),
+    has priority if a net is found with two names. Any netname
+    conflict will be resolved using the chosen attribute.
 
 
 `[gnetlist.hierarchy]` group:
