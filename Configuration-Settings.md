@@ -16,6 +16,37 @@ Old-style settings for `lepton-schematic` (set via guile source code files) can 
 
 ## Overview
 
+Below is a simplified description of how to work with new configuration system.
+
+A configuration parameters are always evaluated within a `configuration
+context`.  Each context is associated with a configuration file
+(although the file does not necessarily need to exist).
+
+Usually you deal with four contexts:
+
+* `DEFAULT`
+  * does not associated with any config file
+  * parent context: none
+  * contains default values for configuration settings
+
+* `SYSTEM`
+  * `geda-system.conf`
+  * parent context: `DEFAULT`
+  * contains system-wide settings
+
+* `USER`
+  * `geda-user.conf`
+  * parent context: `SYSTEM`
+  * contains per-user settings
+
+* `PATH`
+  * `geda.conf`
+  * parent context: `USER`
+  * contains settings for current directory
+
+Context inheritance means that if particular configuration parameter
+is not found in current context, the value from the parent context will be used.
+
 
 
 ## Configuration settings for tools in the Lepton EDA suite
