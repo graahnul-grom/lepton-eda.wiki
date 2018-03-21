@@ -25,27 +25,54 @@ context`.  Each context is associated with a configuration file
 Usually you deal with four contexts:
 
 * `DEFAULT`
-  * does not associated with any config file
+  * config file: none
   * parent context: none
-  * contains default values for configuration settings
+  * contains default values for configuration settings (i.e. read-only)
 
 * `SYSTEM`
-  * `geda-system.conf`
+  * config file: `geda-system.conf` (typically in `$PREFIX/share/gEDA/`)
   * parent context: `DEFAULT`
   * contains system-wide settings
+  * `lepton-cli config` option to access context: `--system`
 
 * `USER`
-  * `geda-user.conf`
+  * config file: `geda-user.conf` (typically in `$HOME/.gEDA/`)
   * parent context: `SYSTEM`
   * contains per-user settings
+  * `lepton-cli config` option to access context: `--user`
 
-* `PATH`
-  * `geda.conf`
+* config file: `PATH`
+  * config file: `geda.conf`
   * parent context: `USER`
   * contains settings for current directory
+  * `lepton-cli config` option to access context: `--project`
 
 Context inheritance means that if particular configuration parameter
 is not found in current context, the value from the parent context will be used.
+And if parameter is set in the child context it will override one set in
+the parent context.
+
+Configuration file contains `groups` and `key=value` pairs, for example:
+```ini
+[group]
+key=value
+```
+
+To read and write config files `lepton-cli` utility is used:
+
+`lepton-cli config [OPTION] [GROUP KEY [VALUE]]`
+
+`OPTION` can be `--system`, `--user` or `--project` to access
+`SYSTEM`, `USER` or `PATH` context, respectively.
+
+For example, to get value of `use-tabs` key from `[schematic.gui]` group
+in `USER` context, type:
+
+`lepton-cli config --user "schematic.gui" "use-tabs"`
+
+To set that value to `true`, type:
+
+`lepton-cli config --user "schematic.gui" "use-tabs" "true"`
 
 
 
