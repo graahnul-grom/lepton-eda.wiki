@@ -72,7 +72,7 @@ For example, to get value of `refdes-attribute-separator` key from
 
 ```
 > lepton-cli config --user "gnetlist.hierarchy" "refdes-attribute-separator"
-false
+/
 ```
 
 To set that value to, say, an empty string for current directory, type:
