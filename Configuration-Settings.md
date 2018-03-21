@@ -200,7 +200,7 @@ when it's invoked with `export` command.
 * `align`
   * type: list of two doubles in the form `HALIGN;VALIGN` or string `"auto"`
   * default value: `"auto"`
-  * Set how the drawing is aligned within the page. HALIGN controls the horizontal alignment, and VALIGN the vertical.
+  * Set how the drawing is aligned within the page. `HALIGN` controls the horizontal alignment, and `VALIGN` the vertical.
     Each alignment value should be in the range 0.0 to 1.0. The `"auto"` alignment is equivalent to a value of
     `0.5;0.5`, i.e. centered.
 
@@ -215,16 +215,16 @@ when it's invoked with `export` command.
   * Set the font to be used for drawing text.
 
 * `layout`
-  * type: predefined string: "portrait", "landscape", or "auto"
+  * type: predefined string: `"portrait"`, `"landscape"`, or `"auto"`
   * default value: `"auto"`
-  * When using a paper size, set the orientation of the output. If "auto" layout is used,
+  * When using a paper size, set the orientation of the output. If `"auto"` layout is used,
     the orientation that best fits the drawing will be used.
 
 * `margins`
   * type: list of four integers in the form `TOP;LEFT;BOTTOM;RIGHT`
   * default value: `18;18;18;18`
   * Set the widths of the margins to be used (the minimal distances from the sheet edges:
-    actual margins mey be larger if the sizes of the chosen paper do not meet the sizes of the printed schematic).
+    actual margins may be larger if the sizes of the chosen paper do not meet the sizes of the printed schematic).
 
 * `monochrome`
   * type: boolean
