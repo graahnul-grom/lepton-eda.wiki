@@ -178,6 +178,11 @@ currently in the state of development and beta-testing.
   * Size the output for a particular paper size.
     The default value depends on the current locale.
 
+`[*.dialog-geometry.*]` groups:
+These contains size/position information for various `lepton-schematic` dialogs
+and widgets. The settings are saved and restored automatically, so you
+do not need to work with them. `lepton-conf` utility, for example, does
+not display them at all to reduce clutter.
 
 
 ### 2. lepton-netlist
