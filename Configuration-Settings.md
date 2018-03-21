@@ -12,7 +12,8 @@ utility was named `gaf` and its description can be found on `geda-gaf`
 Old-style settings for `lepton-schematic` (set via guile source code files) can be found
 [here](https://graahnul-grom.github.io/lepton-schematic-and-system-gschemrc.html).
 <br />
-See also [Specification](https://github.com/lepton-eda/lepton-eda/blob/master/docs/specifications/config-api.txt) of configuration system API.
+See also [specification](https://github.com/lepton-eda/lepton-eda/blob/master/docs/specifications/config-api.txt) of configuration system API.
+<br />
 *gEDA Scheme Reference Manual* contains useful information (*2.5 Configuration functions*), too.
 It can be built from the Lepton EDA source tree:
 
