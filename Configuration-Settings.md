@@ -272,6 +272,8 @@ not display them at all to reduce clutter.
 The following settings controls the behaviour of `lepton-cli` utility
 when it's invoked with `export` command.
 
+`[export]` group:
+
 * `align`
   * type: list of two doubles in the form `HALIGN;VALIGN` or string `"auto"`
   * default value: `"auto"`
