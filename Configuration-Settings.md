@@ -7,7 +7,7 @@ Settings are stored in `geda.conf` ini-like files and can be accessed using
 utility was named `gaf` and its description can be found on `geda-gaf`
 [wiki page](http://wiki.geda-project.org/geda:gaf_utility).
 <br />
-See also `man lepton-cli`.
+See also [`man lepton-cli`](https://graahnul-grom.github.io/lepton-cli.html).
 <br />
 Old-style settings for `lepton-schematic` (set via guile source code files) can be found
 [here](https://graahnul-grom.github.io/lepton-schematic-and-system-gschemrc.html).
