@@ -142,7 +142,7 @@ currently in the state of development and beta-testing.
     It is used to create filenames of the form `untitled_N.sch` where `N` is a number.
 
 
-`[library]` group:
+`[gschem.library]` group:
 
 * `component-attributes`
   * type: string list
@@ -158,7 +158,7 @@ currently in the state of development and beta-testing.
     Otherwise they are sorted in the order opposite to what they were added in.
 
 
-`[printing]` group:
+`[gschem.printing]` group:
 
 * `layout`
   * type: string
