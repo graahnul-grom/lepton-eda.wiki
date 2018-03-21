@@ -60,19 +60,29 @@ key=value
 
 To read and write config files `lepton-cli` utility is used:
 
-`lepton-cli config [OPTION] [GROUP KEY [VALUE]]`
+```
+lepton-cli config [OPTION] [GROUP KEY [VALUE]]
+```
 
 `OPTION` can be `--system`, `--user` or `--project` to access
-`SYSTEM`, `USER` or `PATH` context, respectively.
+`SYSTEM`, `USER` or `PATH` context, respectively (see above).
 
-For example, to get value of `use-tabs` key from `[schematic.gui]` group
-in `USER` context, type:
+For example, to get value of `refdes-attribute-separator` key from
+`[gnetlist.hierarchy]` group in `USER` context, type:
 
-`lepton-cli config --user "schematic.gui" "use-tabs"`
+```
+> lepton-cli config --user "gnetlist.hierarchy" "refdes-attribute-separator"
+false
+```
 
-To set that value to `true`, type:
+To set that value to, say, an empty string for current directory, type:
 
-`lepton-cli config --user "schematic.gui" "use-tabs" "true"`
+```
+> lepton-cli config --project "gnetlist.hierarchy" "refdes-attribute-separator" ""
+```
+
+There is a GUI configuration utility for Lepton EDA, [lepton-conf](https://github.com/graahnul-grom/lepton-conf),
+currently in the state of development and beta-testing.
 
 
 
