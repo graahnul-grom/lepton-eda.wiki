@@ -9,7 +9,8 @@ utility was named `gaf` and its description can be found on `geda-gaf`
 <br />
 See also `man lepton-cli`.
 <br />
-Old-style settings for lepton-schematic (set via guile source code files) can be found [here](https://graahnul-grom.github.io/lepton-schematic-and-system-gschemrc.html).
+Old-style settings for `lepton-schematic` (set via guile source code files) can be found
+[here](https://graahnul-grom.github.io/lepton-schematic-and-system-gschemrc.html).
 
 
 
@@ -85,7 +86,7 @@ Old-style settings for lepton-schematic (set via guile source code files) can be
 * `sort`
   * type: boolean
   * default value: `false`
-  * If "true", the component libraries are sorted alphabetically.
+  * If `true`, the component libraries are sorted alphabetically.
     Otherwise they are sorted in the order opposite to what they were added in.
 
 
@@ -95,8 +96,8 @@ Old-style settings for lepton-schematic (set via guile source code files) can be
   * type: string
   * default value: `"auto"`
   * When using a paper size, set the orientation of the output.
-    If "auto" layout is used, the orientation that best fits the drawing will be used.
-    Possible values: "portrait", "landscape", or "auto".
+    If `"auto"` layout is used, the orientation that best fits the drawing will be used.
+    Possible values: `"portrait"`, `"landscape"`, or `"auto"`.
 
 * `monochrome`
   * type: boolean
@@ -195,4 +196,51 @@ Old-style settings for lepton-schematic (set via guile source code files) can be
 ### 3. lepton-cli
 The following settings controls the behaviour of `lepton-cli` utility
 when it's invoked with `export` command.
+
+* `align`
+  * type: list of two doubles in the form `HALIGN;VALIGN` or string `"auto"`
+  * default value: `"auto"`
+  * Set how the drawing is aligned within the page. HALIGN controls the horizontal alignment, and VALIGN the vertical.
+    Each alignment value should be in the range 0.0 to 1.0. The `"auto"` alignment is equivalent to a value of
+    `0.5;0.5`, i.e. centered.
+
+* `dpi`
+  * type: integer
+  * default value: `96`
+  * Set the number of pixels per inch used when generating `PNG` output.
+
+* `font`
+  * type: string
+  * default value: `"Arial"`
+  * Set the font to be used for drawing text.
+
+* `layout`
+  * type: predefined string: "portrait", "landscape", or "auto"
+  * default value: `"auto"`
+  * When using a paper size, set the orientation of the output. If "auto" layout is used,
+    the orientation that best fits the drawing will be used.
+
+* `margins`
+  * type: list of four integers in the form `TOP;LEFT;BOTTOM;RIGHT`
+  * default value: `18;18;18;18`
+  * Set the widths of the margins to be used (the minimal distances from the sheet edges:
+    actual margins mey be larger if the sizes of the chosen paper do not meet the sizes of the printed schematic).
+
+* `monochrome`
+  * type: boolean
+  * default value: `false`
+  * Toggle monochrome (`true`) or color (`false`) output.
+
+* `paper`
+  * type: string
+  * default value: `""`
+  * Size the output for a particular paper size.
+    The default value depends on the current locale.
+
+* `size`
+  * type: list of two doubles in the form `WIDTH;HEIGHT` or string `"auto"`
+  * default value:
+  * Size the output with specific dimensions. If the size is `"auto"`,
+    select the size that best fits the drawing.
+    This overrides the `paper` key.
 
