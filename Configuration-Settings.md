@@ -10,11 +10,13 @@ utility was named `gaf` and its description can be found on `geda-gaf` wiki.
 
 ## Resources
 
+* Lepton EDA [home page](https://github.com/lepton-eda/lepton-eda)
+* gEDA [home page](http://geda-project.org)
 * `gaf` utility [wiki page](http://wiki.geda-project.org/geda:gaf_utility)
 * [`man lepton-cli`](https://graahnul-grom.github.io/lepton-cli.html)
 * Old-style [settings](https://graahnul-grom.github.io/lepton-schematic-and-system-gschemrc.html) for `lepton-schematic`
 * Configuration system [specification](https://github.com/lepton-eda/lepton-eda/blob/master/docs/specifications/config-api.txt)
-* Lepton EDA/gEDA scheme [reference manual](https://graahnul-grom.github.io/geda-scheme) - chapter 2.5: [Configuration functions](https://graahnul-grom.github.io/geda-scheme/Configuration-functions.html)
+* Lepton EDA/gEDA Scheme [reference manual](https://graahnul-grom.github.io/geda-scheme) - chapter 2.5: [Configuration functions](https://graahnul-grom.github.io/geda-scheme/Configuration-functions.html)
 * GUI configuration utility for Lepton EDA: [`lepton-conf`](https://github.com/graahnul-grom/lepton-conf) ([screenshots](https://graahnul-grom.github.io/lepton-conf))
 
 
