@@ -1,6 +1,6 @@
 ## Introduction
 
-This document describes the new-style configuration system.
+This document describes the new-style configuration system for `Lepton EDA`/`gEDA`.
 <br />
 Settings are stored in `geda.conf` ini-like files and can be accessed using
 `lepton-cli` utility invoked with `config` command. Previously `lepton-cli`
