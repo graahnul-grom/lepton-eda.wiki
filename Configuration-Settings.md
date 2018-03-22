@@ -4,24 +4,18 @@ This document describes the new-style configuration system.
 <br />
 Settings are stored in `geda.conf` ini-like files and can be accessed using
 `lepton-cli` utility invoked with `config` command. Previously `lepton-cli`
-utility was named `gaf` and its description can be found on `geda-gaf`
-[wiki page](http://wiki.geda-project.org/geda:gaf_utility).
-<br />
-[`man lepton-cli`](https://graahnul-grom.github.io/lepton-cli.html).
-<br />
-Old-style settings for `lepton-schematic` (set via guile source code files) can be found
-[here](https://graahnul-grom.github.io/lepton-schematic-and-system-gschemrc.html).
-<br />
-See also [specification](https://github.com/lepton-eda/lepton-eda/blob/master/docs/specifications/config-api.txt) of configuration system API.
-<br />
-*gEDA Scheme Reference Manual* contains useful information (*2.5 Configuration functions*), too.
-It can be built from the Lepton EDA source tree:
+utility was named `gaf` and its description can be found on `geda-gaf` wiki.
 
-```bash
-cd docs/scheme-api/
-make html
-make install-html
-```
+
+
+## Resources
+
+* `gaf` utility [wiki page](http://wiki.geda-project.org/geda:gaf_utility)
+* [`man lepton-cli`](https://graahnul-grom.github.io/lepton-cli.html)
+* Old-style [settings](https://graahnul-grom.github.io/lepton-schematic-and-system-gschemrc.html) for `lepton-schematic`
+* Configuration system [specification](https://github.com/lepton-eda/lepton-eda/blob/master/docs/specifications/config-api.txt)
+* Lepton EDA/gEDA scheme [reference manual](https://graahnul-grom.github.io/geda-scheme) - chapter 2.5: [Configuration functions](https://graahnul-grom.github.io/geda-scheme/Configuration-functions.html)
+* GUI configuration utility for Lepton EDA: [`lepton-conf`](https://github.com/graahnul-grom/lepton-conf) ([screenshots](https://graahnul-grom.github.io/lepton-conf))
 
 
 
@@ -91,9 +85,6 @@ To set that value to, say, an empty string for current directory, type:
 ```
 > lepton-cli config --project "gnetlist.hierarchy" "refdes-attribute-separator" ""
 ```
-
-There is a GUI configuration utility for Lepton EDA, [lepton-conf](https://github.com/graahnul-grom/lepton-conf),
-currently in the state of development and beta-testing.
 
 
 
