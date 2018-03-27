@@ -51,8 +51,8 @@ Usually you deal with four contexts:
 * `PATH`
   * config file: `geda.conf`
   * parent context: `USER`
-  * contains settings for current directory
-  * `lepton-cli config` option to access context: `--project`
+  * contains settings for current directory (or for `PATH`, see item below)
+  * `lepton-cli config` option to access context: `--project[=PATH]`
 
 Context inheritance means that if particular configuration parameter
 is not found in current context, the value from the parent context will be used.
@@ -71,7 +71,7 @@ To read and write config files `lepton-cli` utility is used:
 lepton-cli config [OPTION] [GROUP KEY [VALUE]]
 ```
 
-`OPTION` can be `--system`, `--user` or `--project` to access
+`OPTION` can be `--system`, `--user` or `--project[=PATH]` to access
 `SYSTEM`, `USER` or `PATH` context, respectively (see above).
 
 For example, to get value of `refdes-attribute-separator` key from
