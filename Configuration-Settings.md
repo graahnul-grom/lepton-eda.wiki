@@ -11,6 +11,7 @@ utility was named `gaf` and its description can be found on `geda-gaf` wiki.
 ## Resources
 
 * Lepton EDA [home page](https://github.com/lepton-eda/lepton-eda)
+* [Gitter](https://gitter.im/Lepton-EDA/Lobby): get in touch with Lepton EDA developers
 * gEDA [home page](http://geda-project.org)
 * `gaf` utility [wiki page](http://wiki.geda-project.org/geda:gaf_utility)
 * [`man lepton-cli`](https://graahnul-grom.github.io/lepton-cli.html)
