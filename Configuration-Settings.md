@@ -1,6 +1,6 @@
 ## Introduction
 
-This document describes the new-style configuration system for `Lepton EDA`/`gEDA`.
+This document describes the *new-style* configuration system for `Lepton EDA`/`gEDA`.
 <br />
 Settings are stored in `geda.conf` ini-like files and can be accessed using
 `lepton-cli` utility invoked with `config` command. Previously `lepton-cli`
@@ -58,7 +58,7 @@ Usually you deal with four contexts:
 Context inheritance means that if particular configuration parameter
 is not found in current context, the value from the parent context will be used.
 And if parameter is set in the child context it will override one set in
-the parent context.
+the parent context(s).
 
 Configuration file contains `groups` and `key=value` pairs, for example:
 ```ini
@@ -325,4 +325,51 @@ when it's invoked with `export` command.
   * Size the output with specific dimensions. If the size is `"auto"`,
     select the size that best fits the drawing.
     This overrides the `paper` key (see previous entry).
+
+
+
+## Deprecated config
+
+When running tools from Lepton EDA (or geda-gaf) you sometimes see a warnings
+like this:
+```
+WARNING: The RC file function 'hierarchy-uref-separator' is deprecated.
+RC configuration functions will be removed in an upcoming gEDA
+release.  Please use configuration files instead.
+```
+
+It means that you are trying to use *old-style* configuration settings
+(set via `guile` source code files, e.g. `gnetlistrc`)
+for which *new-style* counterpart (stored in `geda.conf` file, set by `lepton-cli config`)
+is implemented. Old settings are still valid, but they will be
+removed in future releases, hence the warning.
+
+Deprecated settings (for which warnings are generated) can be found in
+[geda-deprecated-config.scm](https://github.com/lepton-eda/lepton-eda/blob/master/liblepton/scheme/geda-deprecated-config.scm)
+file. Now (14 April 2018) this file has the same contents for both Lepton EDA and geda-gaf,
+so this documentation section is relevant to both distributions.
+
+As can be seen on *geda-user* mailing list, the most confusing stuff is configuration
+for `gnetlist` (`lepton-netlist`). So here we list old and new netlister settings
+side-by-side to assist users with migration.
+*Old-style* settings are read from `gnetlistrc` file, *new-style* - from `geda.conf` file.
+**Note:** if some key is present in both config files, those from `gnetlistrc` will be used.
+In the table below new settings listed in the form `[group]::key`.
+All settings are described above (*"Configuration settings for tools in the Lepton EDA suite"* section).
+
+`gnetlistrc`                     | `geda.conf`
+---------------------------------|---------------------------------------------------
+`unnamed-netname`                | `[gnetlist]::default-net-name`
+`unnamed-busname`                | `[gnetlist]::default-bus-name`
+`net-naming-priority`            | `[gnetlist]::net-naming-priority`
+`hierarchy-traversal`            | `[gnetlist.hierarchy]::traverse-hierarchy`
+`hierarchy-uref-mangle`          | `[gnetlist.hierarchy]::mangle-refdes-attribute`
+`hierarchy-uref-order`           | `[gnetlist.hierarchy]::refdes-attribute-order`
+`hierarchy-uref-separator`       | `[gnetlist.hierarchy]::refdes-attribute-separator`
+`hierarchy-netname-mangle`       | `[gnetlist.hierarchy]::mangle-netname-attribute`
+`hierarchy-netname-order`        | `[gnetlist.hierarchy]::netname-attribute-order`
+`hierarchy-netname-separator`    | `[gnetlist.hierarchy]::netname-attribute-separator`
+`hierarchy-netattrib-mangle`     | `[gnetlist.hierarchy]::mangle-net-attribute`
+`hierarchy-netattrib-order`      | `[gnetlist.hierarchy]::net-attribute-order`
+`hierarchy-netattrib-separator`  | `[gnetlist.hierarchy]::net-attribute-separator`
 
