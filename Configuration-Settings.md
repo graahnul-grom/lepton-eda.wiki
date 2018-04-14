@@ -357,19 +357,19 @@ side-by-side to assist users with migration.
 In the table below new settings listed in the form `[group]::key`.
 All settings are described above (*"Configuration settings for tools in the Lepton EDA suite"* section).
 
-`gnetlistrc`                     | `geda.conf`
----------------------------------|---------------------------------------------------
-`unnamed-netname`                | `[gnetlist]::default-net-name`
-`unnamed-busname`                | `[gnetlist]::default-bus-name`
-`net-naming-priority`            | `[gnetlist]::net-naming-priority`
-`hierarchy-traversal`            | `[gnetlist.hierarchy]::traverse-hierarchy`
-`hierarchy-uref-mangle`          | `[gnetlist.hierarchy]::mangle-refdes-attribute`
-`hierarchy-uref-order`           | `[gnetlist.hierarchy]::refdes-attribute-order`
-`hierarchy-uref-separator`       | `[gnetlist.hierarchy]::refdes-attribute-separator`
-`hierarchy-netname-mangle`       | `[gnetlist.hierarchy]::mangle-netname-attribute`
-`hierarchy-netname-order`        | `[gnetlist.hierarchy]::netname-attribute-order`
-`hierarchy-netname-separator`    | `[gnetlist.hierarchy]::netname-attribute-separator`
-`hierarchy-netattrib-mangle`     | `[gnetlist.hierarchy]::mangle-net-attribute`
-`hierarchy-netattrib-order`      | `[gnetlist.hierarchy]::net-attribute-order`
-`hierarchy-netattrib-separator`  | `[gnetlist.hierarchy]::net-attribute-separator`
+`gnetlistrc`                   | `geda.conf`
+-------------------------------|---------------------------------------------------
+unnamed-netname                | [gnetlist]::default-net-name
+unnamed-busname                | [gnetlist]::default-bus-name
+net-naming-priority            | [gnetlist]::net-naming-priority
+hierarchy-traversal            | [gnetlist.hierarchy]::traverse-hierarchy
+hierarchy-uref-mangle          | [gnetlist.hierarchy]::mangle-refdes-attribute
+hierarchy-uref-order           | [gnetlist.hierarchy]::refdes-attribute-order
+hierarchy-uref-separator       | [gnetlist.hierarchy]::refdes-attribute-separator
+hierarchy-netname-mangle       | [gnetlist.hierarchy]::mangle-netname-attribute
+hierarchy-netname-order        | [gnetlist.hierarchy]::netname-attribute-order
+hierarchy-netname-separator    | [gnetlist.hierarchy]::netname-attribute-separator
+hierarchy-netattrib-mangle     | [gnetlist.hierarchy]::mangle-net-attribute
+hierarchy-netattrib-order      | [gnetlist.hierarchy]::net-attribute-order
+hierarchy-netattrib-separator  | [gnetlist.hierarchy]::net-attribute-separator
 
