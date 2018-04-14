@@ -8,7 +8,18 @@ utility was named `gaf` and its description can be found on `geda-gaf` wiki.
 
 
 
-## Resources
+## Table of contents
+* [Resources](#s1)
+* [Overview](#s2)
+* [Configuration settings for tools in the Lepton EDA suite](#s3)
+  * [lepton-schematic](#s4)
+  * [lepton-netlist](#s5)
+  * [lepton-cli](#s6)
+* [Deprecated config](#s7)
+
+
+
+## <a id="s1"></a>Resources
 
 * Lepton EDA [home page](https://github.com/lepton-eda/lepton-eda)
 * [Gitter](https://gitter.im/Lepton-EDA/Lobby): get in touch with Lepton EDA developers
@@ -22,7 +33,7 @@ utility was named `gaf` and its description can be found on `geda-gaf` wiki.
 
 
 
-## Overview
+## <a id="s2"></a>Overview
 
 Below is a simplified description of how to work with new configuration system.
 
@@ -91,9 +102,9 @@ To set that value to, say, an empty string for current directory, type:
 
 
 
-## Configuration settings for tools in the Lepton EDA suite
+## <a id="s3"></a>Configuration settings for tools in the Lepton EDA suite
 
-### 1. lepton-schematic
+### 1. <a id="s4"></a>lepton-schematic
 
 `[schematic.gui]` group:
 
@@ -192,7 +203,7 @@ do not need to work with them. `lepton-conf` utility, for example, does
 not display them at all to reduce clutter.
 
 
-### 2. lepton-netlist
+### 2. <a id="s5"></a>lepton-netlist
 
 `[gnetlist]` group:
 
@@ -273,7 +284,8 @@ not display them at all to reduce clutter.
 
 
 
-### 3. lepton-cli
+### 3. <a id="s6"></a>lepton-cli
+
 The following settings controls the behaviour of `lepton-cli` utility
 when it's invoked with `export` command.
 
@@ -328,7 +340,7 @@ when it's invoked with `export` command.
 
 
 
-## Deprecated config
+## <a id="s7"></a>Deprecated config
 
 When running tools from Lepton EDA (or geda-gaf) you sometimes see a warnings
 like this:
@@ -353,9 +365,11 @@ As can be seen on *geda-user* mailing list, the most confusing stuff is configur
 for `gnetlist` (`lepton-netlist`). So here we list old and new netlister settings
 side-by-side to assist users with migration.
 *Old-style* settings are read from `gnetlistrc` file, *new-style* - from `geda.conf` file.
+
 **Note:** if some key is present in both config files, those from `gnetlistrc` will be used.
+
 In the table below new settings listed in the form `[group]::key`.
-All settings are described above (*"Configuration settings for tools in the Lepton EDA suite"* section).
+All settings are described above ([Configuration settings for tools in the Lepton EDA suite](#s3) section).
 
 `gnetlistrc`                   | `geda.conf`
 -------------------------------|---------------------------------------------------
