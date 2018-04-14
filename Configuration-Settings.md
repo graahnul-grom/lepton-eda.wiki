@@ -12,9 +12,9 @@ utility was named `gaf` and its description can be found on `geda-gaf` wiki.
 * [Resources](#s1)
 * [Overview](#s2)
 * [Configuration settings for tools in the Lepton EDA suite](#s3)
-  * [lepton-schematic](#s4)
-  * [lepton-netlist](#s5)
-  * [lepton-cli](#s6)
+  * [lepton-schematic](#s4) (former `gschem`)
+  * [lepton-netlist](#s5) (former `gnetlist`)
+  * [lepton-cli](#s6) (former `gaf`)
 * [Deprecated config](#s7)
 
 
@@ -26,7 +26,7 @@ utility was named `gaf` and its description can be found on `geda-gaf` wiki.
 * gEDA [home page](http://geda-project.org)
 * `gaf` utility [wiki page](http://wiki.geda-project.org/geda:gaf_utility)
 * [`man lepton-cli`](https://graahnul-grom.github.io/lepton-cli.html)
-* Old-style [settings](https://graahnul-grom.github.io/lepton-schematic-and-system-gschemrc.html) for `lepton-schematic`
+* Old-style [settings](https://graahnul-grom.github.io/lepton-schematic-and-system-gschemrc.html) for `lepton-schematic` (in [system-gschemrc](https://github.com/lepton-eda/lepton-eda/blob/master/schematic/lib/system-gschemrc.scm) file)
 * Configuration system [specification](https://github.com/lepton-eda/lepton-eda/blob/master/docs/specifications/config-api.txt)
 * Lepton EDA/gEDA Scheme [reference manual](https://graahnul-grom.github.io/geda-scheme) - chapter 2.5: [Configuration functions](https://graahnul-grom.github.io/geda-scheme/Configuration-functions.html)
 * GUI configuration utility for Lepton EDA: [`lepton-conf`](https://github.com/graahnul-grom/lepton-conf) ([screenshots](https://graahnul-grom.github.io/lepton-conf))
@@ -104,7 +104,7 @@ To set that value to, say, an empty string for current directory, type:
 
 ## <a id="s3"></a>Configuration settings for tools in the Lepton EDA suite
 
-### 1. <a id="s4"></a>lepton-schematic
+### 1. <a id="s4"></a>lepton-schematic (former *gschem*)
 
 `[schematic.gui]` group:
 
@@ -203,7 +203,7 @@ do not need to work with them. `lepton-conf` utility, for example, does
 not display them at all to reduce clutter.
 
 
-### 2. <a id="s5"></a>lepton-netlist
+### 2. <a id="s5"></a>lepton-netlist (former *gnetlist*)
 
 `[gnetlist]` group:
 
@@ -284,7 +284,7 @@ not display them at all to reduce clutter.
 
 
 
-### 3. <a id="s6"></a>lepton-cli
+### 3. <a id="s6"></a>lepton-cli (former *gaf*)
 
 The following settings controls the behaviour of `lepton-cli` utility
 when it's invoked with `export` command.
@@ -366,7 +366,7 @@ for `gnetlist` (`lepton-netlist`). So here we list old and new netlister setting
 side-by-side to assist users with migration.
 *Old-style* settings are read from `gnetlistrc` file, *new-style* - from `geda.conf` file.
 
-**Note:** if some key is present in both config files, those from `gnetlistrc` will be used.
+**Note:** if some keys are present in both config files, those from `gnetlistrc` will be used.
 
 In the table below new settings listed in the form `[group]::key`.
 All settings are described above ([Configuration settings for tools in the Lepton EDA suite](#s3) section).
