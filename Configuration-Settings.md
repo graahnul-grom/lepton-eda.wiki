@@ -6,6 +6,10 @@ Settings are stored in `geda.conf` ini-like files and can be accessed using
 `lepton-cli` utility invoked with `config` command. Previously `lepton-cli`
 utility was named `gaf` and its description can be found on `geda-gaf` wiki.
 
+**Note for geda-gaf users:** Most of the information presented here is perfectly
+applicable for the `geda-gaf` suite (except new configuration keys in `[schematic.XXX]` groups).
+Just use old names for the tools (e.g. `gaf` instead of `lepton-cli`).
+
 
 
 ## Table of contents
@@ -77,7 +81,7 @@ Configuration file contains `groups` and `key=value` pairs, for example:
 key=value
 ```
 
-To read and write config files `lepton-cli` utility is used:
+To read and write config files `lepton-cli` (former `gaf`) utility is used:
 
 ```
 lepton-cli config [OPTION] [GROUP KEY [VALUE]]
@@ -370,6 +374,7 @@ side-by-side to assist users with migration.
 
 In the table below new settings listed in the form `[group]::key`.
 All settings are described above ([Configuration settings for tools in the Lepton EDA suite](#s3) section).
+Information on how to read and write them can be found in [Overview](#s2).
 
 `gnetlistrc`                   | `geda.conf`
 -------------------------------|---------------------------------------------------
