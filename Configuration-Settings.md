@@ -212,19 +212,19 @@ not display them at all to reduce clutter.
 
 `[gnetlist]` group:
 
-* <a id="s1"></a>`default-net-name`
+* <a id="default-net-name"></a>`default-net-name`
   * type: string
   * default value: `"unnamed_net"`
   * Default name used for nets for which the user has set
     no explicit name via the `netname=` or `net=` attributes.
 
-* <a id="s1"></a>`default-bus-name`
+* <a id="default-bus-name"></a>`default-bus-name`
   * type: string
   * default value: `"unnamed_bus"`
   * Default name used for buses for which the user has set
     no explicit name via the `netname=` or `net=` attributes.
 
-* <a id="s1"></a>`net-naming-priority`
+* <a id="net-naming-priority"></a>`net-naming-priority`
   * type: string
   * default value: `"net-attribute"`
   * Specify which attribute, `net` (`"net-attribute"`) or `netname` (`"netname-attribute"`),
