@@ -140,7 +140,7 @@ To set that value to, say, an empty string for current directory, type:
     For example: `font=OpenGost Type B TT Regular`
 
 * `text-sizes`
-  * type: list of string
+  * type: list of strings
   * default value: empty list
   * If set, these values will appear in the 'size' combo box of 'add text'
     and 'edit text' dialogs instead of the default ones
