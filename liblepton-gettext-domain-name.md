@@ -1,0 +1,1 @@
+[[img/liblepton_gettext.png]]
