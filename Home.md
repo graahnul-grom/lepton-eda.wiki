@@ -14,7 +14,8 @@
   - API reference
   - wiki pages
   - [screenshots](https://graahnul-grom.github.io/ss/index.html)
-  - scripts
+  - guile scheme scripts
+  - lepton-netlist backends
 
 
 ### Migrating to New Configuration System
