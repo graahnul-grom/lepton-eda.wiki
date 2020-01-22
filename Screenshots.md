@@ -1,5 +1,9 @@
 [[img/liblepton_gettext.png]]
 <hr />
 <br />
-[[[img/liblepton_gettext.png]]](img/liblepton_gettext.png)
+![thumb_1](img/liblepton_gettext.png "thumb_1 alt txt")
+
+<!--
+https://github.com/graahnul-grom/lepton-eda/wiki/img/liblepton_gettext.png
+-->
 
