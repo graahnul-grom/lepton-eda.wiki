@@ -1,9 +1,7 @@
-Under `Cygwin`, it is recommended to use Lepton EDA [release 1.9.10](https://github.com/lepton-eda/lepton-eda/releases/tag/1.9.10-20200319)
-to avoid compilation problems possible with other versions.
+#### Build instructions for Lepton EDA [release 1.9.10](https://github.com/lepton-eda/lepton-eda/releases/tag/1.9.10-20200319).
 
-In short, after installing dependencies (see below), the build process
-boils down to the following commands, executed in the Lepton source directory.
-Run them in sequence, **ignoring errors**:
+After installing dependencies (see below), execute the following commands
+in the Lepton source directory. Run them in sequence, **ignoring errors**:
 
 ```
 ./autogen.sh
